@@ -560,6 +560,117 @@
 
   .empty-chart { font-size: 13px; color: #6B7280; text-align: center; padding: 14px 0; }
 
+
+  /* ---------- domestic / overseas scope switch ---------- */
+  .scope-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 4px;
+    background: #EFECE6;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .scope-tab {
+    height: 34px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #5C6675;
+    background: transparent;
+    transition: background .15s ease, color .15s ease;
+  }
+  .scope-tab.active {
+    background: #FFFFFF;
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, .08);
+  }
+  .map-scope-mini {
+    display: inline-flex;
+    gap: 3px;
+    padding: 2px;
+    border-radius: 999px;
+    background: #EFECE6;
+  }
+  .map-scope-btn {
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #5C6675;
+  }
+  .map-scope-btn.active {
+    background: #1F2A39;
+    color: #FFF9F0;
+  }
+  .seg-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .seg-2 button {
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    color: #5C6675;
+    background: var(--bg);
+  }
+  .seg-2 button.on-scope {
+    background: #1F2A39;
+    border-color: #1F2A39;
+    color: #FFF9F0;
+  }
+  .country-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .country-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #FAFAF8;
+    color: var(--ink);
+    text-align: left;
+  }
+  .country-card.active {
+    background: #1F2A39;
+    border-color: #1F2A39;
+    color: #FFF9F0;
+  }
+  .country-name { font-size: 13.5px; font-weight: 800; }
+  .country-cnt {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #EFECE6;
+    color: #475569;
+  }
+  .country-card.active .country-cnt {
+    background: #D95D39;
+    color: #FFFFFF;
+  }
+  .empty-overseas-cta {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: #D95D39;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
   /* ---------- korea map stats ---------- */
   .map-head {
     display: flex;
@@ -824,6 +935,11 @@
     <div class="page-pad">
       <h1 class="page-title">통계</h1>
       <p class="page-sub">한눈에 보는 내 단골 대시보드</p>
+      <div class="scope-tabs" id="statsScopeTabs" role="tablist" aria-label="통계 범위">
+        <button type="button" class="scope-tab active" data-stats-scope="all">전체</button>
+        <button type="button" class="scope-tab" data-stats-scope="domestic">국내</button>
+        <button type="button" class="scope-tab" data-stats-scope="overseas">해외</button>
+      </div>
       <div class="kpi-grid" id="statsKpis"></div>
       <div class="panel" id="statsVerdict"></div>
       <div class="panel" id="statsCat"></div>
@@ -884,6 +1000,13 @@
       <div class="field">
         <label>가게 이름</label>
         <input type="text" class="input" id="fName" required maxlength="30" placeholder="예: 을지로 칼국수">
+      </div>
+      <div class="field">
+        <label>구분</label>
+        <div class="seg-2" id="scopeSeg">
+          <button type="button" data-scope="domestic" class="on-scope">국내</button>
+          <button type="button" data-scope="overseas">해외</button>
+        </div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -1007,6 +1130,33 @@ window.__yeottoImgErr = function(img) {
     showToast._timer = setTimeout(function () { t.classList.remove('show'); }, 1800);
   }
 
+  var draftScope = 'domestic';
+  var statsScope = 'all';
+  var mapMode = 'domestic';
+
+  var OVERSEAS_HINTS = ['일본','도쿄','오사카','교토','후쿠오카','삿포로','오키나와','나고야','대만','타이베이','가오슝','태국','방콕','치앙마이','푸켓','베트남','다낭','호치민','하노이','싱가포르','홍콩','마카오','발리','인도네시아','마닐라','세부','필리핀','쿠알라룸푸르','말레이시아','상하이','베이징','칭다오','중국','프랑스','파리','영국','런던','이탈리아','로마','밀라노','피렌체','스페인','바르셀로나','마드리드','포르투갈','리스본','독일','베를린','뮌헨','스위스','취리히','네덜란드','암스테르담','체코','프라하','오스트리아','비엔나','미국','뉴욕','LA','로스앤젤레스','샌프란시스코','시카고','시애틀','하와이','괌','사이판','캐나다','밴쿠버','토론토','호주','시드니','멜버른','뉴질랜드','오클랜드','두바이','터키','이스탄불','해외'];
+
+  function itemScope(it) {
+    if (it && it.scope === 'overseas') return 'overseas';
+    if (it && it.scope === 'domestic') return 'domestic';
+    var a = ((it && it.area) || '').trim();
+    for (var i = 0; i < OVERSEAS_HINTS.length; i++) {
+      if (a && a.indexOf(OVERSEAS_HINTS[i]) !== -1) return 'overseas';
+    }
+    return 'domestic';
+  }
+
+  function setDraftScope(s) {
+    draftScope = s === 'overseas' ? 'overseas' : 'domestic';
+    document.querySelectorAll('#scopeSeg button').forEach(function (b) {
+      b.classList.toggle('on-scope', b.dataset.scope === draftScope);
+    });
+    var fArea = document.getElementById('fArea');
+    if (fArea) {
+      fArea.placeholder = draftScope === 'overseas' ? '예: 도쿄, 오사카, 방콕, 파리' : '예: 서울, 부산, 제주';
+    }
+  }
+
   var selectedMapRegion = null;
   var selectedMapSubArea = 'all';
 
@@ -1045,16 +1195,50 @@ window.__yeottoImgErr = function(img) {
     return '기타';
   }
 
-  function renderAreaMap(all) {
+  function renderAreaMap(allInScope, fullAll) {
     var sa = document.getElementById('statsAreas');
-    if (!all.length) {
-      sa.innerHTML = '<h3>지역별 지도</h3><div class="empty-chart">기록된 지역이 없어요</div>';
+    var activeMapMode = statsScope === 'overseas' ? 'overseas' : (statsScope === 'domestic' ? 'domestic' : mapMode);
+    var mapToggleHtml = statsScope === 'all'
+      ? '<div class="map-scope-mini">' +
+          '<button type="button" class="map-scope-btn' + (activeMapMode === 'domestic' ? ' active' : '') + '" data-mm="domestic">국내 지도</button>' +
+          '<button type="button" class="map-scope-btn' + (activeMapMode === 'overseas' ? ' active' : '') + '" data-mm="overseas">해외 지역</button>' +
+        '</div>'
+      : '<span class="map-hint">' + (activeMapMode === 'overseas' ? '지역을 눌러 보세요' : '핀을 눌러 보세요') + '</span>';
+
+    var sourceItems = activeMapMode === 'overseas'
+      ? (fullAll || allInScope).filter(function (i) { return itemScope(i) === 'overseas'; })
+      : (fullAll || allInScope).filter(function (i) { return itemScope(i) === 'domestic'; });
+
+    if (!sourceItems.length) {
+      var emptyMsg = activeMapMode === 'overseas'
+        ? '아직 해외 맛집 기록이 없어요.<br>여행지 맛집을 추가하면 해외 지역별로 모아 볼 수 있어요.'
+        : '아직 국내 기록이 없어요.';
+      sa.innerHTML =
+        '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
+        '<div class="empty-chart">' + emptyMsg +
+          (activeMapMode === 'overseas' ? '<div><button type="button" class="empty-overseas-cta" id="addOverseasBtn">+ 해외 맛집 기록하기</button></div>' : '') +
+        '</div>';
+      sa.querySelectorAll('.map-scope-btn').forEach(function (el) {
+        el.addEventListener('click', function () {
+          mapMode = el.dataset.mm;
+          selectedMapRegion = null;
+          selectedMapSubArea = 'all';
+          renderAreaMap(allInScope, fullAll);
+        });
+      });
+      var ovBtn = document.getElementById('addOverseasBtn');
+      if (ovBtn) {
+        ovBtn.addEventListener('click', function () {
+          openForm(null);
+          setDraftScope('overseas');
+        });
+      }
       return;
     }
 
     var groups = {};
-    all.forEach(function (it) {
-      var r = mapRegionOf(it.area);
+    sourceItems.forEach(function (it) {
+      var r = activeMapMode === 'overseas' ? ((it.area || '').trim() || '해외') : mapRegionOf(it.area);
       if (!groups[r]) groups[r] = [];
       groups[r].push(it);
     });
@@ -1068,42 +1252,53 @@ window.__yeottoImgErr = function(img) {
       selectedMapSubArea = 'all';
     }
 
-    // Simplified, crisp South Korea peninsula + Jeju SVG
-    var pinsSvg = regionKeys.filter(function (r) { return !!REGION_COORDS[r]; }).map(function (r) {
-      var c = REGION_COORDS[r];
-      var cnt = groups[r].length;
-      var rad = cnt >= 5 ? 14 : (cnt >= 3 ? 12.5 : 11);
-      var active = selectedMapRegion === r;
-      return '<g class="map-pin' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '" tabindex="0" role="button" aria-label="' + escHtml(r) + ' ' + cnt + '곳">' +
-        '<circle class="pin-halo" cx="' + c.x + '" cy="' + c.y + '" r="' + (rad + 7) + '"></circle>' +
-        '<circle class="pin-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + rad + '"></circle>' +
-        '<text class="pin-cnt" x="' + c.x + '" y="' + c.y + '">' + cnt + '</text>' +
-        '<text class="pin-lbl" x="' + c.lx + '" y="' + c.ly + '">' + escHtml(r) + '</text>' +
-      '</g>';
-    }).join('');
+    var bodyHtml = '';
+    if (activeMapMode === 'overseas') {
+      // No world map — clean selectable overseas country/city cards
+      bodyHtml = '<div class="country-grid">' +
+        regionKeys.map(function (r) {
+          var active = selectedMapRegion === r;
+          return '<button type="button" class="country-card' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' +
+            '<span class="country-name">' + escHtml(r) + '</span>' +
+            '<span class="country-cnt">' + groups[r].length + '곳</span>' +
+          '</button>';
+        }).join('') +
+      '</div>';
+    } else {
+      var pinsSvg = regionKeys.filter(function (r) { return !!REGION_COORDS[r]; }).map(function (r) {
+        var c = REGION_COORDS[r];
+        var cnt = groups[r].length;
+        var rad = cnt >= 5 ? 14 : (cnt >= 3 ? 12.5 : 11);
+        var active = selectedMapRegion === r;
+        return '<g class="map-pin' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '" tabindex="0" role="button" aria-label="' + escHtml(r) + ' ' + cnt + '곳">' +
+          '<circle class="pin-halo" cx="' + c.x + '" cy="' + c.y + '" r="' + (rad + 7) + '"></circle>' +
+          '<circle class="pin-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + rad + '"></circle>' +
+          '<text class="pin-cnt" x="' + c.x + '" y="' + c.y + '">' + cnt + '</text>' +
+          '<text class="pin-lbl" x="' + c.lx + '" y="' + c.ly + '">' + escHtml(r) + '</text>' +
+        '</g>';
+      }).join('');
 
-    var mapSvg =
-      '<svg class="korea-map-svg" viewBox="0 0 320 420" role="img" aria-label="대한민국 지역별 맛집 지도">' +
-        // South Korea mainland silhouette
-        '<path class="korea-land" d="M108,42 L134,34 L162,28 L184,36 L196,54 L214,76 L232,108 L244,142 L252,174 L256,204 L262,226 L256,246 L258,266 L246,288 L232,304 L214,306 L196,314 L178,320 L162,326 L146,320 L128,326 L112,330 L96,326 L80,318 L76,298 L82,276 L88,256 L84,234 L88,214 L82,196 L72,182 L80,162 L92,146 L82,126 L76,108 L86,90 L98,74 L94,58 Z"></path>' +
-        // Ulleungdo & Dokdo subtle dots
-        '<circle class="korea-land" cx="292" cy="128" r="5"></circle>' +
-        '<circle class="korea-land" cx="306" cy="134" r="2.2"></circle>' +
-        // Jeju island
-        '<path class="korea-land" d="M74,386 C74,370 96,364 114,365 C132,366 144,374 142,386 C140,398 122,404 102,402 C82,400 74,394 74,386 Z"></path>' +
-        pinsSvg +
-      '</svg>';
+      var mapSvg =
+        '<svg class="korea-map-svg" viewBox="0 0 320 420" role="img" aria-label="대한민국 지역별 맛집 지도">' +
+          '<path class="korea-land" d="M108,42 L134,34 L162,28 L184,36 L196,54 L214,76 L232,108 L244,142 L252,174 L256,204 L262,226 L256,246 L258,266 L246,288 L232,304 L214,306 L196,314 L178,320 L162,326 L146,320 L128,326 L112,330 L96,326 L80,318 L76,298 L82,276 L88,256 L84,234 L88,214 L82,196 L72,182 L80,162 L92,146 L82,126 L76,108 L86,90 L98,74 L94,58 Z"></path>' +
+          '<circle class="korea-land" cx="292" cy="128" r="5"></circle>' +
+          '<circle class="korea-land" cx="306" cy="134" r="2.2"></circle>' +
+          '<path class="korea-land" d="M74,386 C74,370 96,364 114,365 C132,366 144,374 142,386 C140,398 122,404 102,402 C82,400 74,394 74,386 Z"></path>' +
+          pinsSvg +
+        '</svg>';
 
-    var pillsHtml = regionKeys.map(function (r) {
-      var active = selectedMapRegion === r;
-      return '<button type="button" class="map-pill' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' + escHtml(r) + ' ' + groups[r].length + '</button>';
-    }).join('');
+      var pillsHtml = regionKeys.map(function (r) {
+        var active = selectedMapRegion === r;
+        return '<button type="button" class="map-pill' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' + escHtml(r) + ' ' + groups[r].length + '</button>';
+      }).join('');
+
+      bodyHtml = '<div class="korea-map-wrap">' + mapSvg + '</div><div class="map-pills">' + pillsHtml + '</div>';
+    }
 
     var regionItems = (groups[selectedMapRegion] || []).slice().sort(function (a, b) {
       return totalVisits(b) - totalVisits(a);
     });
 
-    // Sub-area chips when a region has multiple distinct neighborhoods (e.g. 서울: 성수, 연남, 을지로, 강남)
     var subAreas = [];
     regionItems.forEach(function (it) {
       var a = (it.area || '').trim();
@@ -1131,9 +1326,8 @@ window.__yeottoImgErr = function(img) {
     var headingLabel = (selectedMapSubArea !== 'all' ? selectedMapRegion + ' · ' + selectedMapSubArea : selectedMapRegion) + ' 음식점';
 
     sa.innerHTML =
-      '<div class="map-head"><h3>지역별 분포 지도</h3><span class="map-hint">핀을 눌러 보세요</span></div>' +
-      '<div class="korea-map-wrap">' + mapSvg + '</div>' +
-      '<div class="map-pills">' + pillsHtml + '</div>' +
+      '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
+      bodyHtml +
       subHtml +
       '<div class="map-list-head"><span>' + escHtml(headingLabel) + '</span><span style="color:#D95D39">' + shownItems.length + '곳</span></div>' +
       '<div class="map-list"></div>';
@@ -1162,10 +1356,19 @@ window.__yeottoImgErr = function(img) {
     function selectRegion(r) {
       selectedMapRegion = r;
       selectedMapSubArea = 'all';
-      renderAreaMap(all);
+      renderAreaMap(allInScope, fullAll);
     }
 
-    sa.querySelectorAll('.map-pin, .map-pill').forEach(function (el) {
+    sa.querySelectorAll('.map-scope-btn').forEach(function (el) {
+      el.addEventListener('click', function () {
+        mapMode = el.dataset.mm;
+        selectedMapRegion = null;
+        selectedMapSubArea = 'all';
+        renderAreaMap(allInScope, fullAll);
+      });
+    });
+
+    sa.querySelectorAll('.map-pin, .map-pill, .country-card').forEach(function (el) {
       el.addEventListener('click', function () { selectRegion(el.dataset.region); });
       if (el.classList.contains('map-pin')) {
         el.addEventListener('keydown', function (e) {
@@ -1177,7 +1380,7 @@ window.__yeottoImgErr = function(img) {
     sa.querySelectorAll('.map-subpill').forEach(function (el) {
       el.addEventListener('click', function () {
         selectedMapSubArea = el.dataset.sub;
-        renderAreaMap(all);
+        renderAreaMap(allInScope, fullAll);
       });
     });
   }
@@ -1362,7 +1565,14 @@ window.__yeottoImgErr = function(img) {
     });
   }
 
-  function renderStatsDashboard(all, boards, areas) {
+  function renderStatsDashboard(fullAll, boards, allAreas) {
+    var all = statsScope === 'all' ? fullAll : fullAll.filter(function (i) { return itemScope(i) === statsScope; });
+    var areaSet = {};
+    all.forEach(function (i) { if (i.area) areaSet[i.area] = true; });
+    var areas = Object.keys(areaSet).sort();
+    document.querySelectorAll('#statsScopeTabs .scope-tab').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.statsScope === statsScope);
+    });
     var total = all.length;
     var goodCnt = all.filter(function (i) { return i.verdict === 'good'; }).length;
     var midCnt = all.filter(function (i) { return i.verdict === 'mid'; }).length;
@@ -1483,7 +1693,7 @@ window.__yeottoImgErr = function(img) {
         '</div>';
       }).join('') + '</div>' : '<div class="empty-chart">보드가 없어요</div>');
 
-    renderAreaMap(all);
+    renderAreaMap(all, fullAll);
   }
 
   function getHiddenSeeds() { return localStorage.getItem('y3i:hideSeeds') === '1'; }
@@ -1529,25 +1739,55 @@ window.__yeottoImgErr = function(img) {
       tabsEl.appendChild(btn);
     });
 
+    // Area select (전체 / 국내 전체 / 해외 전체 + 지역별)
     var areaMap = {};
-    all.forEach(function (it) { if (it.area) areaMap[it.area] = true; });
+    var domMap = {};
+    var ovMap = {};
+    all.forEach(function (it) {
+      if (!it.area) return;
+      areaMap[it.area] = true;
+      if (itemScope(it) === 'overseas') ovMap[it.area] = true;
+      else domMap[it.area] = true;
+    });
     var areas = Object.keys(areaMap).sort();
-    if (areaFilter !== 'all' && !areaMap[areaFilter]) {
+    var domAreas = Object.keys(domMap).sort();
+    var ovAreas = Object.keys(ovMap).sort();
+    if (areaFilter !== 'all' && areaFilter !== '__domestic__' && areaFilter !== '__overseas__' && !areaMap[areaFilter]) {
       areaFilter = 'all';
       sessionStorage.setItem('y3i_area', 'all');
     }
     var sel = document.getElementById('areaSelect');
-    sel.innerHTML = '<option value="all">전체 지역</option>';
-    areas.forEach(function (a) {
-      var opt = document.createElement('option');
-      opt.value = a; opt.textContent = a;
-      sel.appendChild(opt);
-    });
+    sel.innerHTML =
+      '<option value="all">전체 지역</option>' +
+      '<option value="__domestic__">국내 전체</option>' +
+      '<option value="__overseas__">해외 전체</option>';
+    if (domAreas.length) {
+      var gDom = document.createElement('optgroup');
+      gDom.label = '국내';
+      domAreas.forEach(function (a) {
+        var opt = document.createElement('option');
+        opt.value = a; opt.textContent = a;
+        gDom.appendChild(opt);
+      });
+      sel.appendChild(gDom);
+    }
+    if (ovAreas.length) {
+      var gOv = document.createElement('optgroup');
+      gOv.label = '해외';
+      ovAreas.forEach(function (a) {
+        var opt = document.createElement('option');
+        opt.value = a; opt.textContent = a;
+        gOv.appendChild(opt);
+      });
+      sel.appendChild(gOv);
+    }
     sel.value = areaFilter;
 
     var filtered = all.filter(function (it) {
       if (boardFilter !== 'all' && it.group !== boardFilter) return false;
-      if (areaFilter !== 'all' && it.area !== areaFilter) return false;
+      if (areaFilter === '__domestic__' && itemScope(it) !== 'domestic') return false;
+      if (areaFilter === '__overseas__' && itemScope(it) !== 'overseas') return false;
+      if (areaFilter !== 'all' && areaFilter !== '__domestic__' && areaFilter !== '__overseas__' && it.area !== areaFilter) return false;
       return true;
     });
 
@@ -1614,7 +1854,8 @@ window.__yeottoImgErr = function(img) {
     document.getElementById('formTitle').textContent = item ? '기록 수정' : '새 기록 남기기';
     document.getElementById('editId').value = item ? item.id : '';
     document.getElementById('fName').value = item ? item.name : '';
-    document.getElementById('fArea').value = item ? (item.area || '') : (areaFilter !== 'all' ? areaFilter : '');
+    setDraftScope(item ? itemScope(item) : (areaFilter === '__overseas__' ? 'overseas' : 'domestic'));
+    document.getElementById('fArea').value = item ? (item.area || '') : ((areaFilter !== 'all' && areaFilter !== '__domestic__' && areaFilter !== '__overseas__') ? areaFilter : '');
     document.getElementById('fCat').value = item ? (item.cat || 'food') : 'food';
     document.getElementById('fBoard').value = item ? (item.group || 'team') : (boardFilter !== 'all' ? boardFilter : 'team');
     document.getElementById('fMemo').value = item ? (item.memo || '') : '';
@@ -1696,7 +1937,8 @@ window.__yeottoImgErr = function(img) {
     var obj = {
       id: id,
       name: document.getElementById('fName').value.trim(),
-      area: document.getElementById('fArea').value.trim() || '전국',
+      scope: draftScope,
+      area: document.getElementById('fArea').value.trim() || (draftScope === 'overseas' ? '해외' : '전국'),
       cat: document.getElementById('fCat').value,
       group: document.getElementById('fBoard').value,
       verdict: draftVerdict,
@@ -1875,6 +2117,20 @@ window.__yeottoImgErr = function(img) {
       }
     };
     reader.readAsText(file, 'utf-8');
+  });
+
+  document.querySelectorAll('#scopeSeg button').forEach(function (b) {
+    b.addEventListener('click', function () { setDraftScope(b.dataset.scope); });
+  });
+  document.querySelectorAll('#statsScopeTabs .scope-tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      statsScope = t.dataset.statsScope;
+      if (statsScope === 'overseas') mapMode = 'overseas';
+      else if (statsScope === 'domestic') mapMode = 'domestic';
+      selectedMapRegion = null;
+      selectedMapSubArea = 'all';
+      render();
+    });
   });
 
   render();
