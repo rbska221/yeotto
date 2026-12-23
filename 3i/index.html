@@ -355,6 +355,211 @@
   .btn-dark { padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #FFF9F0; font-size: 13px; font-weight: 700; }
   .btn-danger { padding: 10px 14px; border-radius: 12px; background: #FDECE8; color: #C24124; font-size: 13px; font-weight: 700; }
 
+
+  /* ---------- board management ---------- */
+  .board-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F2EFEA;
+  }
+  .board-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .board-item:first-of-type { padding-top: 2px; }
+  .board-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .board-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .board-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5C6675;
+    background: #F3F2EE;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex: none;
+  }
+  .board-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+  }
+  .btn-chip {
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #F3F2EE;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .btn-chip.save { background: var(--ink); color: #FFF9F0; }
+  .btn-chip.danger { background: #FDECE8; color: #C24124; }
+  .btn-chip.danger-solid { background: #D95D39; color: #FFFFFF; }
+  .board-edit-input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    outline: none;
+  }
+  .board-confirm-txt {
+    flex: 1;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #C24124;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- stats dashboard ---------- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px 15px;
+  }
+  .kpi-card.accent {
+    background: #1F2A39;
+    border-color: #1F2A39;
+    color: #FFF9F0;
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6B7280;
+    margin-bottom: 6px;
+  }
+  .kpi-card.accent .kpi-label { color: rgba(255,249,240,.72); }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .kpi-card.accent .kpi-val { color: #FFF9F0; }
+  .kpi-sub {
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6B7280;
+  }
+  .kpi-card.accent .kpi-sub { color: #E28F74; }
+
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .donut-box {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    flex: none;
+  }
+  .donut-box svg { width: 116px; height: 116px; display: block; transform: rotate(-90deg); }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .donut-center strong { font-size: 22px; font-weight: 800; letter-spacing: -0.6px; color: var(--ink); line-height: 1.05; }
+  .donut-center span { font-size: 11px; font-weight: 700; color: #6B7280; margin-top: 2px; }
+  .donut-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .leg-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  .leg-left { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--ink); }
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .leg-right { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .leg-pct { font-size: 11.5px; font-weight: 600; color: #6B7280; margin-left: 4px; }
+
+  .split-bar {
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #F2EFEA;
+    display: flex;
+    margin-bottom: 10px;
+  }
+  .split-seg { height: 100%; transition: width .25s ease; }
+  .split-legend { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; }
+  .split-legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+
+  .hbar-list { display: flex; flex-direction: column; gap: 9px; }
+  .hbar-row { display: grid; grid-template-columns: 58px 1fr 38px; align-items: center; gap: 9px; font-size: 13px; }
+  .hbar-label { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbar-track { height: 10px; border-radius: 999px; background: #F2EFEA; overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 999px; background: #D95D39; transition: width .25s ease; }
+  .hbar-fill.navy { background: #1F2A39; }
+  .hbar-fill.gold { background: #C98A14; }
+  .hbar-val { text-align: right; font-weight: 800; color: var(--ink); font-size: 12.5px; white-space: nowrap; }
+
+  .top-list { display: flex; flex-direction: column; gap: 8px; }
+  .top-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: #FAFAF8;
+    border: 1px solid #F0EEEA;
+    text-align: left;
+  }
+  .top-rank {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: #1F2A39;
+    color: #FFF9F0;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .top-rank.r1 { background: #D95D39; }
+  .top-rank.r2 { background: #C98A14; }
+  .top-thumb { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex: none; background: #EFECE6; }
+  .top-info { flex: 1; min-width: 0; }
+  .top-name { font-size: 13.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-meta { font-size: 11.5px; font-weight: 600; color: #6B7280; margin-top: 1px; }
+  .top-visits { font-size: 13px; font-weight: 800; color: #D95D39; flex: none; }
+
+  .empty-chart { font-size: 13px; color: #6B7280; text-align: center; padding: 14px 0; }
+
   /* ---------- sheets ---------- */
   .sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(15, 23, 42, .42); display: none; align-items: flex-end; justify-content: center; }
   .sheet-backdrop.open { display: flex; }
@@ -446,8 +651,12 @@
   <section class="view" id="viewStats">
     <div class="page-pad">
       <h1 class="page-title">통계</h1>
-      <p class="page-sub">지역별·평점별 기록 현황</p>
+      <p class="page-sub">한눈에 보는 내 단골 대시보드</p>
+      <div class="kpi-grid" id="statsKpis"></div>
       <div class="panel" id="statsVerdict"></div>
+      <div class="panel" id="statsCat"></div>
+      <div class="panel" id="statsTop"></div>
+      <div class="panel" id="statsBoards"></div>
       <div class="panel" id="statsAreas"></div>
     </div>
   </section>
@@ -616,12 +825,322 @@ window.__yeottoImgErr = function(img) {
     showToast._timer = setTimeout(function () { t.classList.remove('show'); }, 1800);
   }
 
+  var editingBoardId = null;
+  var confirmingDeleteBoardId = null;
+
   function getBoards() {
     try {
+      var full = localStorage.getItem('y3i:boardList');
+      if (full) {
+        var parsedFull = JSON.parse(full);
+        if (Array.isArray(parsedFull) && parsedFull.length) return parsedFull;
+      }
       var raw = localStorage.getItem('y3i:boards');
       var parsed = raw ? JSON.parse(raw) : [];
       return DEFAULT_BOARDS.concat(Array.isArray(parsed) ? parsed : []);
     } catch (e) { return DEFAULT_BOARDS.slice(); }
+  }
+
+  function saveBoards(list) {
+    localStorage.setItem('y3i:boardList', JSON.stringify(list));
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderBoardsPanel(boards, all) {
+    var bs = document.getElementById('boardsSummary');
+    bs.innerHTML = '<h3>보드 관리 (' + boards.length + '개)</h3>';
+    boards.forEach(function (b) {
+      var cnt = all.filter(function (it) { return it.group === b.id; }).length;
+      var row = document.createElement('div');
+      row.className = 'board-item';
+
+      if (editingBoardId === b.id) {
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'board-edit-input';
+        input.maxLength = 12;
+        input.value = b.label;
+        input.setAttribute('aria-label', '보드 이름 수정');
+
+        var acts = document.createElement('div');
+        acts.className = 'board-actions';
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'btn-chip save';
+        saveBtn.textContent = '저장';
+        var cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'btn-chip';
+        cancelBtn.textContent = '취소';
+
+        function commitEdit() {
+          var next = input.value.trim();
+          if (!next) { showToast('보드 이름을 입력해 주세요'); input.focus(); return; }
+          var list = getBoards().map(function (x) {
+            return x.id === b.id ? { id: x.id, label: next } : x;
+          });
+          saveBoards(list);
+          editingBoardId = null;
+          showToast('보드 이름 수정했어요');
+          render();
+        }
+
+        saveBtn.addEventListener('click', commitEdit);
+        cancelBtn.addEventListener('click', function () { editingBoardId = null; render(); });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') commitEdit();
+          if (e.key === 'Escape') { editingBoardId = null; render(); }
+        });
+
+        acts.appendChild(saveBtn);
+        acts.appendChild(cancelBtn);
+        row.appendChild(input);
+        row.appendChild(acts);
+        bs.appendChild(row);
+        setTimeout(function () { input.focus(); input.select(); }, 0);
+        return;
+      }
+
+      if (confirmingDeleteBoardId === b.id) {
+        var msg = document.createElement('div');
+        msg.className = 'board-confirm-txt';
+        msg.textContent = '"' + b.label + '" 보드 삭제할까요?';
+
+        var cacts = document.createElement('div');
+        cacts.className = 'board-actions';
+        var yesBtn = document.createElement('button');
+        yesBtn.type = 'button';
+        yesBtn.className = 'btn-chip danger-solid';
+        yesBtn.textContent = '삭제';
+        var noBtn = document.createElement('button');
+        noBtn.type = 'button';
+        noBtn.className = 'btn-chip';
+        noBtn.textContent = '취소';
+
+        yesBtn.addEventListener('click', function () {
+          var cur = getBoards();
+          if (cur.length <= 1) {
+            confirmingDeleteBoardId = null;
+            showToast('최소 1개 보드는 남겨야 해요');
+            render();
+            return;
+          }
+          var nextList = cur.filter(function (x) { return x.id !== b.id; });
+          var fallbackId = nextList[0].id;
+          saveBoards(nextList);
+          // Reassign user items from deleted board to the first remaining board
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('y3i:item:') === 0) {
+              try {
+                var obj = JSON.parse(localStorage.getItem(k));
+                if (obj && obj.group === b.id) {
+                  obj.group = fallbackId;
+                  localStorage.setItem(k, JSON.stringify(obj));
+                }
+              } catch (e) {}
+            }
+          }
+          if (boardFilter === b.id) {
+            boardFilter = 'all';
+            sessionStorage.setItem('y3i_board', 'all');
+          }
+          confirmingDeleteBoardId = null;
+          showToast('보드를 삭제했어요');
+          render();
+        });
+        noBtn.addEventListener('click', function () { confirmingDeleteBoardId = null; render(); });
+
+        cacts.appendChild(yesBtn);
+        cacts.appendChild(noBtn);
+        row.appendChild(msg);
+        row.appendChild(cacts);
+        bs.appendChild(row);
+        return;
+      }
+
+      var meta = document.createElement('div');
+      meta.className = 'board-meta';
+      meta.innerHTML = '<span class="board-name">' + escHtml(b.label) + '</span><span class="board-count">' + cnt + '곳</span>';
+
+      var actions = document.createElement('div');
+      actions.className = 'board-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn-chip';
+      editBtn.textContent = '수정';
+      editBtn.addEventListener('click', function () {
+        confirmingDeleteBoardId = null;
+        editingBoardId = b.id;
+        render();
+      });
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-chip danger';
+      delBtn.textContent = '삭제';
+      delBtn.addEventListener('click', function () {
+        if (getBoards().length <= 1) {
+          showToast('최소 1개 보드는 남겨야 해요');
+          return;
+        }
+        editingBoardId = null;
+        confirmingDeleteBoardId = b.id;
+        render();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      row.appendChild(meta);
+      row.appendChild(actions);
+      bs.appendChild(row);
+    });
+  }
+
+  function renderStatsDashboard(all, boards, areas) {
+    var total = all.length;
+    var goodCnt = all.filter(function (i) { return i.verdict === 'good'; }).length;
+    var midCnt = all.filter(function (i) { return i.verdict === 'mid'; }).length;
+    var passCnt = all.filter(function (i) { return i.verdict === 'pass'; }).length;
+    var visitSum = all.reduce(function (s, i) { return s + totalVisits(i); }, 0);
+    var goodPct = total ? Math.round((goodCnt / total) * 100) : 0;
+    var midPct = total ? Math.round((midCnt / total) * 100) : 0;
+    var passPct = total ? Math.max(0, 100 - goodPct - midPct) : 0;
+    var cafeCnt = all.filter(function (i) { return i.cat === 'cafe'; }).length;
+    var foodCnt = total - cafeCnt;
+    var foodPct = total ? Math.round((foodCnt / total) * 100) : 0;
+    var cafePct = total ? (100 - foodPct) : 0;
+
+    // KPI grid
+    document.getElementById('statsKpis').innerHTML =
+      '<div class="kpi-card accent">' +
+        '<div class="kpi-label">전체 기록</div>' +
+        '<div class="kpi-val">' + total + '곳</div>' +
+        '<div class="kpi-sub">또감 ' + goodCnt + '곳 포함</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">누적 방문</div>' +
+        '<div class="kpi-val">' + visitSum + '회</div>' +
+        '<div class="kpi-sub">평균 ' + (total ? (visitSum / total).toFixed(1) : '0.0') + '회 / 곳</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">또감 비율</div>' +
+        '<div class="kpi-val" style="color:#D95D39">' + goodPct + '%</div>' +
+        '<div class="kpi-sub">재방문 만족도</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">다녀온 지역</div>' +
+        '<div class="kpi-val">' + areas.length + '곳</div>' +
+        '<div class="kpi-sub">보드 ' + boards.length + '개 운영</div>' +
+      '</div>';
+
+    // Verdict donut chart (SVG)
+    var r = 44;
+    var circ = 2 * Math.PI * r;
+    var gLen = total ? (goodCnt / total) * circ : 0;
+    var mLen = total ? (midCnt / total) * circ : 0;
+    var pLen = total ? (passCnt / total) * circ : 0;
+    var svg =
+      '<svg viewBox="0 0 116 116" aria-hidden="true">' +
+        '<circle cx="58" cy="58" r="' + r + '" fill="none" stroke="#F2EFEA" stroke-width="15"></circle>' +
+        (gLen > 0 ? '<circle cx="58" cy="58" r="' + r + '" fill="none" stroke="#D95D39" stroke-width="15" stroke-dasharray="' + gLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="0"></circle>' : '') +
+        (mLen > 0 ? '<circle cx="58" cy="58" r="' + r + '" fill="none" stroke="#C98A14" stroke-width="15" stroke-dasharray="' + mLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-gLen).toFixed(2) + '"></circle>' : '') +
+        (pLen > 0 ? '<circle cx="58" cy="58" r="' + r + '" fill="none" stroke="#8E99A8" stroke-width="15" stroke-dasharray="' + pLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-(gLen + mLen)).toFixed(2) + '"></circle>' : '') +
+      '</svg>';
+
+    document.getElementById('statsVerdict').innerHTML =
+      '<h3>평점 분포</h3>' +
+      '<div class="donut-wrap">' +
+        '<div class="donut-box">' + svg +
+          '<div class="donut-center"><strong>' + goodPct + '%</strong><span>또감 비율</span></div>' +
+        '</div>' +
+        '<div class="donut-legend">' +
+          '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#D95D39"></i>또감</span><span class="leg-right">' + goodCnt + '곳<span class="leg-pct">' + goodPct + '%</span></span></div>' +
+          '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#C98A14"></i>보통</span><span class="leg-right">' + midCnt + '곳<span class="leg-pct">' + midPct + '%</span></span></div>' +
+          '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#8E99A8"></i>패스</span><span class="leg-right">' + passCnt + '곳<span class="leg-pct">' + passPct + '%</span></span></div>' +
+        '</div>' +
+      '</div>';
+
+    // Category split bar
+    document.getElementById('statsCat').innerHTML =
+      '<h3>점심 · 카공 비중</h3>' +
+      '<div class="split-bar">' +
+        '<div class="split-seg" style="width:' + foodPct + '%;background:#1F2A39"></div>' +
+        '<div class="split-seg" style="width:' + cafePct + '%;background:#E28F74"></div>' +
+      '</div>' +
+      '<div class="split-legend">' +
+        '<span><i class="leg-dot" style="background:#1F2A39"></i>점심 ' + foodCnt + '곳 (' + foodPct + '%)</span>' +
+        '<span><i class="leg-dot" style="background:#E28F74"></i>카공 ' + cafeCnt + '곳 (' + cafePct + '%)</span>' +
+      '</div>';
+
+    // Top 3 visited
+    var topEl = document.getElementById('statsTop');
+    var sortedTop = all.slice().sort(function (a, b) { return totalVisits(b) - totalVisits(a); }).slice(0, 3);
+    if (!sortedTop.length) {
+      topEl.innerHTML = '<h3>단골 가게 TOP 3</h3><div class="empty-chart">아직 기록이 없어요</div>';
+    } else {
+      topEl.innerHTML = '<h3>단골 가게 TOP 3</h3><div class="top-list"></div>';
+      var tl = topEl.querySelector('.top-list');
+      sortedTop.forEach(function (item, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'top-item';
+        var rankCls = idx === 0 ? 'r1' : (idx === 1 ? 'r2' : '');
+        var thumbHtml = item.photo
+          ? '<img class="top-thumb" src="' + item.photo + '" alt="" loading="lazy" onerror="window.__yeottoImgErr(this)">'
+          : '<div class="top-thumb" style="display:flex;align-items:center;justify-content:center;font-size:16px">🍽</div>';
+        btn.innerHTML =
+          '<span class="top-rank ' + rankCls + '">' + (idx + 1) + '</span>' +
+          thumbHtml +
+          '<div class="top-info">' +
+            '<div class="top-name">' + escHtml(item.name) + '</div>' +
+            '<div class="top-meta">' + escHtml(metaLine(item)) + ' · ' + (VLABEL[item.verdict] || '보통') + '</div>' +
+          '</div>' +
+          '<span class="top-visits">×' + totalVisits(item) + '</span>';
+        btn.addEventListener('click', function () { openDetail(item); });
+        tl.appendChild(btn);
+      });
+    }
+
+    // Board bar chart
+    var boardRows = boards.map(function (b) {
+      return { label: b.label, cnt: all.filter(function (it) { return it.group === b.id; }).length };
+    }).sort(function (a, b) { return b.cnt - a.cnt; });
+    var bMax = Math.max(1, boardRows.reduce(function (m, x) { return Math.max(m, x.cnt); }, 0));
+    var sb = document.getElementById('statsBoards');
+    sb.innerHTML = '<h3>보드별 기록</h3>' + (boardRows.length ? '<div class="hbar-list">' +
+      boardRows.map(function (r) {
+        var pct = Math.round((r.cnt / bMax) * 100);
+        return '<div class="hbar-row">' +
+          '<span class="hbar-label">' + escHtml(r.label) + '</span>' +
+          '<div class="hbar-track"><div class="hbar-fill navy" style="width:' + pct + '%"></div></div>' +
+          '<span class="hbar-val">' + r.cnt + '곳</span>' +
+        '</div>';
+      }).join('') + '</div>' : '<div class="empty-chart">보드가 없어요</div>');
+
+    // Area bar chart
+    var areaRows = areas.map(function (a) {
+      return { label: a, cnt: all.filter(function (i) { return i.area === a; }).length };
+    }).sort(function (a, b) { return b.cnt - a.cnt || a.label.localeCompare(b.label, 'ko'); });
+    var aMax = Math.max(1, areaRows.reduce(function (m, x) { return Math.max(m, x.cnt); }, 0));
+    var sa = document.getElementById('statsAreas');
+    sa.innerHTML = '<h3>지역별 분포</h3>' + (areaRows.length ? '<div class="hbar-list">' +
+      areaRows.map(function (r) {
+        var pct = Math.round((r.cnt / aMax) * 100);
+        return '<div class="hbar-row">' +
+          '<span class="hbar-label">' + escHtml(r.label) + '</span>' +
+          '<div class="hbar-track"><div class="hbar-fill" style="width:' + pct + '%"></div></div>' +
+          '<span class="hbar-val">' + r.cnt + '곳</span>' +
+        '</div>';
+      }).join('') + '</div>' : '<div class="empty-chart">기록된 지역이 없어요</div>');
   }
 
   function getHiddenSeeds() { return localStorage.getItem('y3i:hideSeeds') === '1'; }
@@ -722,34 +1241,8 @@ window.__yeottoImgErr = function(img) {
       });
     }
 
-    var bs = document.getElementById('boardsSummary');
-    bs.innerHTML = '<h3>보드별 기록 수</h3>';
-    boards.forEach(function (b) {
-      var cnt = all.filter(function (it) { return it.group === b.id; }).length;
-      var row = document.createElement('div');
-      row.className = 'stat-row';
-      row.innerHTML = '<span>' + b.label + '</span><span class="stat-val">' + cnt + '곳</span>';
-      bs.appendChild(row);
-    });
-
-    var goodCnt = all.filter(function (i) { return i.verdict === 'good'; }).length;
-    var midCnt = all.filter(function (i) { return i.verdict === 'mid'; }).length;
-    var passCnt = all.filter(function (i) { return i.verdict === 'pass'; }).length;
-    document.getElementById('statsVerdict').innerHTML =
-      '<h3>평점 분포 (총 ' + all.length + '곳)</h3>' +
-      '<div class="stat-row"><span>또감</span><span class="stat-val" style="color:#D95D39">' + goodCnt + '곳</span></div>' +
-      '<div class="stat-row"><span>보통</span><span class="stat-val" style="color:#C98A14">' + midCnt + '곳</span></div>' +
-      '<div class="stat-row"><span>패스</span><span class="stat-val" style="color:#64748B">' + passCnt + '곳</span></div>';
-
-    var sa = document.getElementById('statsAreas');
-    sa.innerHTML = '<h3>지역별 분포</h3>';
-    areas.forEach(function (a) {
-      var cnt = all.filter(function (i) { return i.area === a; }).length;
-      var row = document.createElement('div');
-      row.className = 'stat-row';
-      row.innerHTML = '<span>' + a + '</span><span class="stat-val">' + cnt + '곳</span>';
-      sa.appendChild(row);
-    });
+    renderBoardsPanel(boards, all);
+    renderStatsDashboard(all, boards, areas);
 
     var fb = document.getElementById('fBoard');
     var prev = fb.value;
@@ -905,10 +1398,9 @@ window.__yeottoImgErr = function(img) {
   document.getElementById('addBoardBtn').addEventListener('click', function () {
     var val = document.getElementById('newBoardInput').value.trim();
     if (!val) return;
-    var raw = localStorage.getItem('y3i:boards');
-    var list = raw ? JSON.parse(raw) : [];
+    var list = getBoards().slice();
     list.push({ id: 'b-' + Date.now(), label: val });
-    localStorage.setItem('y3i:boards', JSON.stringify(list));
+    saveBoards(list);
     document.getElementById('newBoardInput').value = '';
     showToast('보드 추가했어요');
     render();
