@@ -674,6 +674,16 @@
           <button type="button" class="btn-dark" id="showSeedsBtn">예시 15곳 다시 보기</button>
         </div>
       </div>
+      <div class="panel">
+        <h3>데이터 가져오기 · 내보내기</h3>
+        <p style="font-size:13px;color:var(--meta,#5C6675);line-height:1.5;margin-bottom:10px;">기록한 가게·보드·방문 횟수를 JSON 파일로 백업하거나 다른 기기에서 불러올 수 있어요. (1F·3I 버전 간 호환)</p>
+        <div id="backupStatus" style="font-size:12px;font-weight:700;color:#6B7280;margin-bottom:10px;"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-dark" id="exportDataBtn">내보내기</button>
+          <button type="button" class="btn-soft" id="importDataBtn">가져오기</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1243,6 +1253,7 @@ window.__yeottoImgErr = function(img) {
 
     renderBoardsPanel(boards, all);
     renderStatsDashboard(all, boards, areas);
+    if (typeof updateBackupStatus === "function") updateBackupStatus();
 
     var fb = document.getElementById('fBoard');
     var prev = fb.value;
@@ -1426,6 +1437,111 @@ window.__yeottoImgErr = function(img) {
   });
   document.querySelectorAll('.sheet-backdrop').forEach(function (bd) {
     bd.addEventListener('click', function (e) { if (e.target === bd) bd.classList.remove('open'); });
+  });
+
+
+  function buildBackupPayload() {
+    var items = getUserItems();
+    var visits = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('y3i:v:') === 0) {
+        var val = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+        if (val > 0) visits[k.slice('y3i:v:'.length)] = val;
+      }
+    }
+    return {
+      app: 'yeotto',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      boards: getBoards(),
+      items: items,
+      visits: visits,
+      hideSeeds: getHiddenSeeds(),
+      delSeeds: getDeletedSeedIds()
+    };
+  }
+
+  function updateBackupStatus() {
+    var el = document.getElementById('backupStatus');
+    if (!el) return;
+    var uCnt = getUserItems().length;
+    var bCnt = getBoards().length;
+    el.textContent = '현재 내 기록 ' + uCnt + '곳 · 보드 ' + bCnt + '개 저장됨';
+  }
+
+  document.getElementById('exportDataBtn').addEventListener('click', function () {
+    try {
+      var payload = buildBackupPayload();
+      var json = JSON.stringify(payload, null, 2);
+      var blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var d = new Date();
+      var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'yeotto-backup-' + stamp + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      showToast('백업 파일을 내보냈어요');
+    } catch (e) {
+      showToast('내보내기에 실패했어요');
+    }
+  });
+
+  document.getElementById('importDataBtn').addEventListener('click', function () {
+    var inp = document.getElementById('importFileInput');
+    inp.value = '';
+    inp.click();
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result || ''));
+        if (!data || (data.app !== 'yeotto' && !Array.isArray(data.items) && !Array.isArray(data.boards))) {
+          showToast('여또 백업 파일이 아니에요');
+          return;
+        }
+        var importedItems = 0;
+        if (Array.isArray(data.boards) && data.boards.length) {
+          var cleanBoards = data.boards.filter(function (b) { return b && b.id && b.label; });
+          if (cleanBoards.length) saveBoards(cleanBoards);
+        }
+        if (Array.isArray(data.items)) {
+          data.items.forEach(function (it) {
+            if (it && it.id && it.name) {
+              localStorage.setItem('y3i:item:' + it.id, JSON.stringify(it));
+              importedItems++;
+            }
+          });
+        }
+        if (data.visits && typeof data.visits === 'object') {
+          Object.keys(data.visits).forEach(function (id) {
+            var n = parseInt(data.visits[id], 10) || 0;
+            if (n > 0) localStorage.setItem('y3i:v:' + id, String(n));
+          });
+        }
+        if (typeof data.hideSeeds === 'boolean') {
+          if (data.hideSeeds) localStorage.setItem('y3i:hideSeeds', '1');
+          else localStorage.removeItem('y3i:hideSeeds');
+        }
+        if (Array.isArray(data.delSeeds)) {
+          localStorage.setItem('y3i:delSeeds', JSON.stringify(data.delSeeds));
+        }
+        showToast('가져오기 완료! (기록 ' + importedItems + '곳)');
+        render();
+        updateBackupStatus();
+      } catch (err) {
+        showToast('파일을 읽지 못했어요');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
   });
 
   render();
