@@ -1310,6 +1310,40 @@
   }
   .kr-shop-bubble.v-mid i { background: #C98A14; }
   .kr-shop-bubble.v-pass i { background: #8E99A8; }
+
+  /* ---------- per-verdict visit counters in detail sheet ---------- */
+  .d-verdict-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .d-vbtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 8px 6px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .1s ease, background .14s ease, border-color .14s ease;
+  }
+  .d-vbtn:active { transform: scale(.96); }
+  .d-vbtn .dv-lbl { font-size: 12px; color: #5C6675; font-weight: 800; }
+  .d-vbtn .dv-cnt { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .d-vbtn .dv-plus { font-size: 10.5px; font-weight: 800; opacity: .85; }
+  .d-vbtn.v-good { border-color: #F0C6B8; background: #FFF8F5; }
+  .d-vbtn.v-good .dv-lbl, .d-vbtn.v-good .dv-plus { color: #D95D39; }
+  .d-vbtn.v-mid { border-color: #ECD8A3; background: #FFFBF0; }
+  .d-vbtn.v-mid .dv-lbl, .d-vbtn.v-mid .dv-plus { color: #B4780A; }
+  .d-vbtn.v-pass { border-color: #D2DAE3; background: #F6F8FA; }
+  .d-vbtn.v-pass .dv-lbl, .d-vbtn.v-pass .dv-plus { color: #64748B; }
 </style>
 </head>
 <body>
@@ -1494,10 +1528,14 @@
     <img id="dPhoto" class="detail-photo" hidden alt="" onerror="this.onerror=null;this.hidden=true;">
     <p id="dMeta" style="font-size:13px;font-weight:600;color:var(--slate);margin-bottom:6px;"></p>
     <p id="dMemo" style="font-size:15px;line-height:1.55;color:var(--ink);margin-bottom:16px;"></p>
+    <div class="d-verdict-row" id="dVerdictRow">
+      <button type="button" class="d-vbtn v-good" data-v="good"><span class="dv-lbl">또감</span><span class="dv-cnt" id="dvCntGood">0</span><span class="dv-plus">+1</span></button>
+      <button type="button" class="d-vbtn v-mid" data-v="mid"><span class="dv-lbl">보통</span><span class="dv-cnt" id="dvCntMid">0</span><span class="dv-plus">+1</span></button>
+      <button type="button" class="d-vbtn v-pass" data-v="pass"><span class="dv-lbl">패스</span><span class="dv-cnt" id="dvCntPass">0</span><span class="dv-plus">+1</span></button>
+    </div>
     <div class="btn-row">
-      <button type="button" class="btn-dark" id="dVisitBtn">또 갔어요 +1</button>
-      <button type="button" class="btn-soft" id="dEditBtn">수정</button>
-      <button type="button" class="btn-danger" id="dDeleteBtn">삭제</button>
+      <button type="button" class="btn-soft" id="dEditBtn" style="flex:1;">수정</button>
+      <button type="button" class="btn-danger" id="dDeleteBtn" style="flex:1;">삭제</button>
     </div>
   </div>
 </div>
@@ -1864,21 +1902,9 @@ window.__yeottoImgErr = function(img) {
       '</button>';
     }).join('');
 
-    var calloutHtml =
-      '<div class="kr-callout">' +
-        '<div class="kr-callout-head"><div>' + escHtml(selectedMapRegion) + ' 먹을 곳</div><span>' + regionItems.length + '곳</span></div>' +
-        '<div class="kr-shop-bubbles">' +
-          regionItems.map(function (it) {
-            var vCls = it.verdict === 'mid' ? ' v-mid' : (it.verdict === 'pass' ? ' v-pass' : '');
-            return '<button type="button" class="kr-shop-bubble' + vCls + '" data-shop-id="' + escHtml(it.id) + '"><i></i>' + escHtml(it.name) + '</button>';
-          }).join('') +
-        '</div>' +
-      '</div>';
-
     sa.innerHTML =
       '<div class="map-head"><h3>지역별 분포 지도</h3><span class="map-hint">말풍선을 눌러 보세요</span></div>' +
       '<div class="kr-map-stage">' + buildKoreaSvg() + pinsHtml + '</div>' +
-      calloutHtml +
       selectorHtml +
       subHtml +
       '<div class="map-list-head">' +
@@ -1913,13 +1939,6 @@ window.__yeottoImgErr = function(img) {
         selectedMapRegion = el.dataset.region;
         selectedMapSubArea = 'all';
         renderAreaMap(all);
-      });
-    });
-
-    sa.querySelectorAll('.kr-shop-bubble').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var found = all.find(function (x) { return x.id === el.dataset.shopId; });
-        if (found) openDetail(found);
       });
     });
 
@@ -2273,8 +2292,47 @@ window.__yeottoImgErr = function(img) {
     return getUserItems().concat(seeds);
   }
 
+  function getVerdictCounts(item) {
+    var key = 'y1f:vc:' + item.id;
+    var raw = localStorage.getItem(key);
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          return {
+            good: Number(p.good) || 0,
+            mid: Number(p.mid) || 0,
+            pass: Number(p.pass) || 0
+          };
+        }
+      } catch (e) {}
+    }
+    var legacyTotal = (item.baseVisits || 1) + getExtraVisits(item.id);
+    var v = (item.verdict === 'good' || item.verdict === 'mid' || item.verdict === 'pass') ? item.verdict : 'good';
+    var out = { good: 0, mid: 0, pass: 0 };
+    out[v] = legacyTotal;
+    return out;
+  }
+
+  function bumpVerdictCount(item, v) {
+    var c = getVerdictCounts(item);
+    c[v] = (c[v] || 0) + 1;
+    localStorage.setItem('y1f:vc:' + item.id, JSON.stringify(c));
+    return c;
+  }
+
+  function verdictSummaryText(item) {
+    var c = getVerdictCounts(item);
+    var parts = [];
+    if (c.good > 0) parts.push('또감 ' + c.good);
+    if (c.mid > 0) parts.push('보통 ' + c.mid);
+    if (c.pass > 0) parts.push('패스 ' + c.pass);
+    return parts.length > 1 ? parts.join(' · ') : ((VLABEL[item.verdict] || '보통') + ' ×' + ((c.good || 0) + (c.mid || 0) + (c.pass || 0)));
+  }
+
   function totalVisits(item) {
-    return (item.baseVisits || 1) + getExtraVisits(item.id);
+    var c = getVerdictCounts(item);
+    return (c.good || 0) + (c.mid || 0) + (c.pass || 0);
   }
 
   function metaLine(item) {
@@ -2379,7 +2437,7 @@ window.__yeottoImgErr = function(img) {
           '<div class="info">' +
             '<div class="row1">' +
               '<h2 class="name"></h2>' +
-              '<span class="badge ' + v + '"><i></i><span class="btxt">' + (VLABEL[v] || '보통') + ' ×' + totalVisits(item) + '</span></span>' +
+              '<span class="badge ' + v + '"><i></i><span class="btxt">' + verdictSummaryText(item) + '</span></span>' +
             '</div>' +
             '<p class="meta"></p>' +
             '<p class="memo"></p>' +
@@ -2439,7 +2497,11 @@ window.__yeottoImgErr = function(img) {
     document.getElementById('dName').textContent = item.name;
     var dp = document.getElementById('dPhoto');
     if (item.photo) { dp.src = item.photo; dp.hidden = false; } else { dp.hidden = true; }
-    document.getElementById('dMeta').textContent = metaLine(item) + ' · ' + (VLABEL[item.verdict] || '보통') + ' ×' + totalVisits(item);
+    var vc = getVerdictCounts(item);
+    document.getElementById('dvCntGood').textContent = vc.good;
+    document.getElementById('dvCntMid').textContent = vc.mid;
+    document.getElementById('dvCntPass').textContent = vc.pass;
+    document.getElementById('dMeta').textContent = metaLine(item) + ' · 또감 ' + vc.good + ' · 보통 ' + vc.mid + ' · 패스 ' + vc.pass;
     document.getElementById('dMemo').textContent = item.memo || '남긴 메모가 없어요.';
     document.getElementById('detailSheet').classList.add('open');
   }
@@ -2578,13 +2640,17 @@ window.__yeottoImgErr = function(img) {
     if (id) deleteItem(id);
   });
 
-  document.getElementById('dVisitBtn').addEventListener('click', function () {
-    if (!currentDetailId) return;
-    localStorage.setItem('y1f:v:' + currentDetailId, String(getExtraVisits(currentDetailId) + 1));
-    var item = getAllItems().find(function (i) { return i.id === currentDetailId; });
-    if (item) openDetail(item);
-    showToast('또 갔어요! +1');
-    render();
+  document.querySelectorAll('#dVerdictRow .d-vbtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!currentDetailId) return;
+      var v = btn.dataset.v;
+      var item = getAllItems().find(function (i) { return i.id === currentDetailId; });
+      if (!item) return;
+      bumpVerdictCount(item, v);
+      openDetail(item);
+      showToast((VLABEL[v] || '방문') + ' +1');
+      render();
+    });
   });
 
   document.getElementById('dEditBtn').addEventListener('click', function () {
