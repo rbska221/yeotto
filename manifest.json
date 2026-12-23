@@ -1,0 +1,13 @@
+{
+  "name": "여또",
+  "short_name": "여또",
+  "description": "혼자도 같이도, 우리 동네 단골 맛집·카공 지도",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#1F2A39",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
