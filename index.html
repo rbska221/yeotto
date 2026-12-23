@@ -1078,6 +1078,21 @@
   .vf-pill.active-good { background: #D95D39; border-color: #D95D39; color: #FFFFFF; }
   .vf-pill.active-mid { background: #C98A14; border-color: #C98A14; color: #FFFFFF; }
   .vf-pill.active-pass { background: #64748B; border-color: #64748B; color: #FFFFFF; }
+
+  /* ---------- bottom sheet background scroll lock ---------- */
+  body.sheet-lock {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    touch-action: none;
+  }
+  .sheet-backdrop {
+    overscroll-behavior: contain;
+  }
+  .sheet {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
 </style>
 </head>
 <body>
@@ -2421,6 +2436,42 @@ window.__yeottoImgErr = function(img) {
       render();
     });
   });
+
+
+  // Lock background page scroll while any bottom sheet is open
+  (function setupSheetScrollLock() {
+    var locked = false;
+    var savedScrollY = 0;
+
+    function syncLock() {
+      var anyOpen = !!document.querySelector('.sheet-backdrop.open');
+      if (anyOpen && !locked) {
+        savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        document.body.classList.add('sheet-lock');
+        document.body.style.position = 'fixed';
+        document.body.style.top = (-savedScrollY) + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        locked = true;
+      } else if (!anyOpen && locked) {
+        document.body.classList.remove('sheet-lock');
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo(0, savedScrollY);
+        locked = false;
+      }
+    }
+
+    var obs = new MutationObserver(syncLock);
+    document.querySelectorAll('.sheet-backdrop').forEach(function (bd) {
+      obs.observe(bd, { attributes: true, attributeFilter: ['class'] });
+    });
+    syncLock();
+  })();
 
   render();
 })();
