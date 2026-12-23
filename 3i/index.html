@@ -1034,7 +1034,7 @@
 
     <div class="verdict-filter" id="verdictFilter" role="group" aria-label="평점 필터">
       <button type="button" class="vf-pill active-all" data-verdict="all">전체</button>
-      <button type="button" class="vf-pill" data-verdict="good">또감</button>
+      <button type="button" class="vf-pill" data-verdict="good">또간집</button>
       <button type="button" class="vf-pill" data-verdict="mid">보통</button>
       <button type="button" class="vf-pill" data-verdict="pass">패스</button>
     </div>
@@ -1143,7 +1143,7 @@
       <div class="field">
         <label>한 줄 평점</label>
         <div class="seg" id="verdictSeg">
-          <button type="button" data-v="good" class="on-good">또감</button>
+          <button type="button" data-v="good" class="on-good">또간집</button>
           <button type="button" data-v="mid">보통</button>
           <button type="button" data-v="pass">패스</button>
         </div>
@@ -1230,7 +1230,7 @@ window.__yeottoImgErr = function(img) {
     { id: 'seed-15', photo: '../assets/suwon-galbi.jpg', name: '화성 숯불 왕갈비', area: '수원', cat: 'food', group: 'team', verdict: 'good', memo: '양념 과하게 달지 않고 육즙 살아 있음', baseVisits: 3, isSeed: true }
   ];
 
-  var VLABEL = { good: '또감', mid: '보통', pass: '패스' };
+  var VLABEL = { good: '또간집', mid: '보통', pass: '패스' };
   var boardFilter = sessionStorage.getItem('y3i_board') || 'all';
   var areaFilter = sessionStorage.getItem('y3i_area') || 'all';
   var verdictFilter = sessionStorage.getItem('y3i_verdict') || 'all';
@@ -1739,7 +1739,7 @@ window.__yeottoImgErr = function(img) {
       '<div class="kpi-card accent">' +
         '<div class="kpi-label">전체 기록</div>' +
         '<div class="kpi-val">' + total + '곳</div>' +
-        '<div class="kpi-sub">또감 ' + goodCnt + '곳 포함</div>' +
+        '<div class="kpi-sub">또간집 ' + goodCnt + '곳 포함</div>' +
       '</div>' +
       '<div class="kpi-card">' +
         '<div class="kpi-label">누적 방문</div>' +
@@ -1747,7 +1747,7 @@ window.__yeottoImgErr = function(img) {
         '<div class="kpi-sub">평균 ' + (total ? (visitSum / total).toFixed(1) : '0.0') + '회 / 곳</div>' +
       '</div>' +
       '<div class="kpi-card">' +
-        '<div class="kpi-label">또감 비율</div>' +
+        '<div class="kpi-label">또간집 비율</div>' +
         '<div class="kpi-val" style="color:#D95D39">' + goodPct + '%</div>' +
         '<div class="kpi-sub">재방문 만족도</div>' +
       '</div>' +
@@ -1775,10 +1775,10 @@ window.__yeottoImgErr = function(img) {
       '<h3>평점 분포</h3>' +
       '<div class="donut-wrap">' +
         '<div class="donut-box">' + svg +
-          '<div class="donut-center"><strong>' + goodPct + '%</strong><span>또감 비율</span></div>' +
+          '<div class="donut-center"><strong>' + goodPct + '%</strong><span>또간집 비율</span></div>' +
         '</div>' +
         '<div class="donut-legend">' +
-          '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#D95D39"></i>또감</span><span class="leg-right">' + goodCnt + '곳<span class="leg-pct">' + goodPct + '%</span></span></div>' +
+          '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#D95D39"></i>또간집</span><span class="leg-right">' + goodCnt + '곳<span class="leg-pct">' + goodPct + '%</span></span></div>' +
           '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#C98A14"></i>보통</span><span class="leg-right">' + midCnt + '곳<span class="leg-pct">' + midPct + '%</span></span></div>' +
           '<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:#8E99A8"></i>패스</span><span class="leg-right">' + passCnt + '곳<span class="leg-pct">' + passPct + '%</span></span></div>' +
         '</div>' +
