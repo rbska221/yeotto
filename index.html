@@ -1165,6 +1165,151 @@
   .vf-pill.active-good .vf-bar > i,
   .vf-pill.active-mid .vf-bar > i,
   .vf-pill.active-pass .vf-bar > i { background: #FFFFFF; }
+
+  /* ---------- korea bubble map in stats ---------- */
+  .kr-map-stage {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #EBF2F7 0%, #E3ECF3 100%);
+    border: 1px solid #D8E2EB;
+    overflow: hidden;
+    margin: 8px 0 12px;
+  }
+  .kr-map-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+  .kr-bubble-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #D6CFC3;
+    background: #FFFFFF;
+    color: #1F2A39;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(31,42,57,.14);
+    z-index: 2;
+    transition: transform .14s ease, background .14s ease, border-color .14s ease;
+    cursor: pointer;
+  }
+  .kr-bubble-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #FFFFFF;
+  }
+  .kr-bubble-pin::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 7px solid #D6CFC3;
+  }
+  .kr-bubble-pin b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #F4EFE7;
+    color: #D95D39;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .kr-bubble-pin.active {
+    background: #1F2A39;
+    border-color: #1F2A39;
+    color: #FFF9F0;
+    transform: translate(-50%, -104%) scale(1.06);
+    z-index: 5;
+  }
+  .kr-bubble-pin.active::after { border-top-color: #1F2A39; }
+  .kr-bubble-pin.active::before { border-top-color: #1F2A39; }
+  .kr-bubble-pin.active b { background: #D95D39; color: #FFFFFF; }
+  .kr-callout {
+    position: relative;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid #1F2A39;
+    box-shadow: 0 6px 16px rgba(31,42,57,.08);
+  }
+  .kr-callout::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 22px;
+    width: 12px;
+    height: 12px;
+    background: #FFFFFF;
+    border-left: 1.5px solid #1F2A39;
+    border-top: 1.5px solid #1F2A39;
+    transform: rotate(45deg);
+  }
+  .kr-callout-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1F2A39;
+    margin-bottom: 7px;
+  }
+  .kr-callout-head span { color: #D95D39; }
+  .kr-shop-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kr-shop-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 12px 12px 12px 3px;
+    border: 1px solid #E5DED2;
+    background: #FAF8F4;
+    color: #1F2A39;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .kr-shop-bubble i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D95D39;
+    font-style: normal;
+  }
+  .kr-shop-bubble.v-mid i { background: #C98A14; }
+  .kr-shop-bubble.v-pass i { background: #8E99A8; }
 </style>
 </head>
 <body>
@@ -1611,6 +1756,44 @@ window.__yeottoImgErr = function(img) {
     return a || '기타';
   }
 
+
+  var KR_PIN_POS = {
+    '서울': [37, 25],
+    '수원': [39, 34],
+    '인천': [29, 26],
+    '강릉': [66, 25],
+    '속초': [60, 15],
+    '춘천': [49, 21],
+    '대전': [43, 47],
+    '세종': [39, 43],
+    '청주': [45, 42],
+    '전주': [37, 59],
+    '광주': [32, 70],
+    '대구': [60, 56],
+    '경주': [71, 58],
+    '울산': [74, 64],
+    '부산': [69, 71],
+    '창원': [58, 70],
+    '여수': [43, 77],
+    '제주': [34, 93]
+  };
+
+  function buildKoreaSvg() {
+    return '' +
+      '<svg class="kr-map-svg" viewBox="0 0 320 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+        '<g fill="#F8F4EC" stroke="#D3CCC0" stroke-width="2" stroke-linejoin="round">' +
+          '<path d="M98,42 L132,34 L164,46 L186,44 L214,68 L234,116 L246,162 L248,208 L240,256 L224,284 L196,296 L168,300 L144,312 L116,320 L92,310 L82,276 L92,238 L86,204 L98,170 L84,132 L76,94 L90,62 Z"/>' +
+          '<path d="M84,358 C96,348 128,348 140,358 C144,368 128,378 106,378 C88,378 78,368 84,358 Z"/>' +
+          '<circle cx="268" cy="112" r="5"/>' +
+        '</g>' +
+        '<g stroke="#E3DDD2" stroke-width="1" stroke-dasharray="3 3" fill="none">' +
+          '<path d="M92,130 Q160,126 232,126"/>' +
+          '<path d="M96,196 Q168,194 244,196"/>' +
+          '<path d="M90,258 Q166,250 232,254"/>' +
+        '</g>' +
+      '</svg>';
+  }
+
   function renderAreaMap(all) {
     var sa = document.getElementById('statsAreas');
     if (!all.length) {
@@ -1673,8 +1856,29 @@ window.__yeottoImgErr = function(img) {
     var gmapQuery = (selectedMapSubArea !== 'all' ? selectedMapSubArea : selectedMapRegion) + ' 맛집';
     var gmapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(gmapQuery);
 
+    var pinsHtml = regionKeys.map(function (r, idx) {
+      var pos = KR_PIN_POS[r] || [26 + ((idx * 17) % 52), 28 + ((idx * 19) % 56)];
+      var active = selectedMapRegion === r;
+      return '<button type="button" class="kr-bubble-pin' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%">' +
+        escHtml(r) + ' <b>' + groups[r].length + '</b>' +
+      '</button>';
+    }).join('');
+
+    var calloutHtml =
+      '<div class="kr-callout">' +
+        '<div class="kr-callout-head"><div>' + escHtml(selectedMapRegion) + ' 먹을 곳</div><span>' + regionItems.length + '곳</span></div>' +
+        '<div class="kr-shop-bubbles">' +
+          regionItems.map(function (it) {
+            var vCls = it.verdict === 'mid' ? ' v-mid' : (it.verdict === 'pass' ? ' v-pass' : '');
+            return '<button type="button" class="kr-shop-bubble' + vCls + '" data-shop-id="' + escHtml(it.id) + '"><i></i>' + escHtml(it.name) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+
     sa.innerHTML =
-      '<div class="map-head"><h3>지역별 보기</h3><span class="map-hint">지역을 눌러 보세요</span></div>' +
+      '<div class="map-head"><h3>지역별 분포 지도</h3><span class="map-hint">말풍선을 눌러 보세요</span></div>' +
+      '<div class="kr-map-stage">' + buildKoreaSvg() + pinsHtml + '</div>' +
+      calloutHtml +
       selectorHtml +
       subHtml +
       '<div class="map-list-head">' +
@@ -1702,6 +1906,21 @@ window.__yeottoImgErr = function(img) {
         '<span class="map-shop-badge' + bCls + '">' + (VLABEL[item.verdict] || '보통') + '</span>';
       btn.addEventListener('click', function () { openDetail(item); });
       listEl.appendChild(btn);
+    });
+
+    sa.querySelectorAll('.kr-bubble-pin').forEach(function (el) {
+      el.addEventListener('click', function () {
+        selectedMapRegion = el.dataset.region;
+        selectedMapSubArea = 'all';
+        renderAreaMap(all);
+      });
+    });
+
+    sa.querySelectorAll('.kr-shop-bubble').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var found = all.find(function (x) { return x.id === el.dataset.shopId; });
+        if (found) openDetail(found);
+      });
     });
 
     sa.querySelectorAll('.map-pill').forEach(function (el) {
