@@ -679,6 +679,89 @@
     font-weight: 800;
   }
 
+
+  /* ---------- selected region focused mini-map ---------- */
+  .local-map-card {
+    margin-top: 10px;
+    background: #F4F7FA;
+    border: 1px solid #DCE5EC;
+    border-radius: 14px;
+    padding: 9px 10px 10px;
+  }
+  .local-map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .local-map-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .local-map-link {
+    font-size: 11px;
+    font-weight: 800;
+    color: #2563EB;
+    text-decoration: none;
+    background: #FFFFFF;
+    border: 1px solid #D5E2F5;
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .local-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #E8F0F6;
+    border: 1px solid #D6E1EA;
+  }
+  .local-pin { cursor: pointer; }
+  .local-pin circle {
+    fill: #D95D39;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+  }
+  .local-pin.mid circle { fill: #C98A14; }
+  .local-pin.pass circle { fill: #64748B; }
+  .local-pin text {
+    fill: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .local-pin-label {
+    fill: #1F2A39;
+    font-size: 10px;
+    font-weight: 800;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(255,255,255,0.95);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .map-shop-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #D95D39;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .map-shop-num.mid { background: #C98A14; }
+  .map-shop-num.pass { background: #64748B; }
+
   /* ---------- korea map stats ---------- */
   .map-head {
     display: flex;
@@ -1288,6 +1371,62 @@ window.__yeottoImgErr = function(img) {
     return '기타';
   }
 
+  function buildLocalMapCard(regionName, subArea, items) {
+    var title = (subArea && subArea !== 'all' ? regionName + ' · ' + subArea : regionName) + ' 확대 지도';
+    var q = encodeURIComponent((subArea && subArea !== 'all' ? subArea : regionName) + ' 맛집');
+    var gmapUrl = 'https://www.google.com/maps/search/?api=1&query=' + q;
+
+    // Place numbered pins cleanly on a focused regional street-grid map
+    var slots = [
+      { x: 155, y: 72 },
+      { x: 95, y: 54 },
+      { x: 222, y: 56 },
+      { x: 112, y: 108 },
+      { x: 210, y: 110 },
+      { x: 64, y: 84 },
+      { x: 256, y: 84 },
+      { x: 162, y: 40 },
+      { x: 160, y: 120 }
+    ];
+
+    var pins = items.map(function (it, idx) {
+      var pt = slots[idx % slots.length];
+      var cls = it.verdict === 'mid' ? ' mid' : (it.verdict === 'pass' ? ' pass' : '');
+      var shortName = (it.name || '').length > 7 ? (it.name || '').slice(0, 7) + '…' : (it.name || '');
+      var lblY = pt.y > 102 ? pt.y - 17 : pt.y + 20;
+      return '<g class="local-pin' + cls + '" data-idx="' + idx + '" tabindex="0" role="button" aria-label="' + escHtml(it.name) + '">' +
+        '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="11"></circle>' +
+        '<text x="' + pt.x + '" y="' + pt.y + '">' + (idx + 1) + '</text>' +
+        '<text class="local-pin-label" x="' + pt.x + '" y="' + lblY + '">' + escHtml(shortName) + '</text>' +
+      '</g>';
+    }).join('');
+
+    var svg =
+      '<svg class="local-map-svg" viewBox="0 0 320 148" role="img" aria-label="' + escHtml(title) + '">' +
+        // Stylized soft blocks & avenues for a clean local-map feel
+        '<rect x="14" y="14" width="76" height="44" rx="8" fill="#FFFFFF" opacity="0.88"></rect>' +
+        '<rect x="108" y="12" width="102" height="36" rx="8" fill="#FFFFFF" opacity="0.88"></rect>' +
+        '<rect x="228" y="14" width="78" height="44" rx="8" fill="#FFFFFF" opacity="0.88"></rect>' +
+        '<rect x="16" y="72" width="66" height="62" rx="8" fill="#FFFFFF" opacity="0.85"></rect>' +
+        '<rect x="100" y="64" width="120" height="46" rx="10" fill="#FFFFFF" opacity="0.92"></rect>' +
+        '<rect x="236" y="72" width="68" height="62" rx="8" fill="#FFFFFF" opacity="0.85"></rect>' +
+        '<rect x="96" y="120" width="128" height="20" rx="6" fill="#FFFFFF" opacity="0.82"></rect>' +
+        // Soft river / arterial road curves
+        '<path d="M0,96 Q90,82 165,98 T320,86" fill="none" stroke="#CFE0EC" stroke-width="6"></path>' +
+        '<path d="M90,0 L94,148" fill="none" stroke="#DCE6EE" stroke-width="4"></path>' +
+        '<path d="M226,0 L220,148" fill="none" stroke="#DCE6EE" stroke-width="4"></path>' +
+        pins +
+      '</svg>';
+
+    return '<div class="local-map-card">' +
+      '<div class="local-map-head">' +
+        '<span class="local-map-title">' + escHtml(title) + '</span>' +
+        '<a class="local-map-link" href="' + gmapUrl + '" target="_blank" rel="noopener">실제 지도로 열기 ↗</a>' +
+      '</div>' +
+      svg +
+    '</div>';
+  }
+
   function renderAreaMap(allInScope, fullAll) {
     var sa = document.getElementById('statsAreas');
     var activeMapMode = statsScope === 'overseas' ? 'overseas' : (statsScope === 'domestic' ? 'domestic' : mapMode);
@@ -1422,11 +1561,12 @@ window.__yeottoImgErr = function(img) {
       '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
       bodyHtml +
       subHtml +
+      buildLocalMapCard(selectedMapRegion, selectedMapSubArea, shownItems) +
       '<div class="map-list-head"><span>' + escHtml(headingLabel) + '</span><span style="color:#D95D39">' + shownItems.length + '곳</span></div>' +
       '<div class="map-list"></div>';
 
     var listEl = sa.querySelector('.map-list');
-    shownItems.forEach(function (item) {
+    shownItems.forEach(function (item, idx) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'map-shop';
@@ -1435,6 +1575,7 @@ window.__yeottoImgErr = function(img) {
         : '<div class="map-shop-thumb" style="display:flex;align-items:center;justify-content:center;font-size:17px">🍽</div>';
       var bCls = item.verdict === 'mid' ? ' mid' : (item.verdict === 'pass' ? ' pass' : '');
       btn.innerHTML =
+        '<span class="map-shop-num' + bCls + '">' + (idx + 1) + '</span>' +
         thumb +
         '<div class="map-shop-body">' +
           '<div class="map-shop-name">' + escHtml(item.name) + '</div>' +
@@ -1468,6 +1609,17 @@ window.__yeottoImgErr = function(img) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRegion(el.dataset.region); }
         });
       }
+    });
+
+    sa.querySelectorAll('.local-pin').forEach(function (el) {
+      function openLocalPin() {
+        var idx = parseInt(el.dataset.idx, 10);
+        if (shownItems[idx]) openDetail(shownItems[idx]);
+      }
+      el.addEventListener('click', openLocalPin);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLocalPin(); }
+      });
     });
 
     sa.querySelectorAll('.map-subpill').forEach(function (el) {
