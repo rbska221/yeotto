@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>여또 (3I 어닝)</title>
 <link rel="icon" type="image/png" href="../assets/app-icon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -963,6 +963,13 @@
   .tab.on { color: var(--ink); font-weight: 700; }
 
   .empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: var(--meta); font-size: 14px; line-height: 1.6; }
+
+  html, body {
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+  }
 </style>
 </head>
 <body>
