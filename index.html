@@ -568,6 +568,178 @@
 
   .empty-chart { font-size: 13px; color: #6B7280; text-align: center; padding: 14px 0; }
 
+  /* ---------- korea map stats ---------- */
+  .map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .map-head h3 { margin-bottom: 0; }
+  .map-hint { font-size: 11.5px; font-weight: 600; color: #6B7280; }
+  .korea-map-wrap {
+    position: relative;
+    background: #ECF2F6;
+    border: 1px solid #DCE5EC;
+    border-radius: 16px;
+    padding: 8px 6px 6px;
+    overflow: hidden;
+  }
+  .korea-map-svg {
+    display: block;
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    margin: 0 auto;
+    user-select: none;
+  }
+  .korea-land {
+    fill: #FFFFFF;
+    stroke: #C6D3DF;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .map-pin { cursor: pointer; outline: none; }
+  .map-pin .pin-halo {
+    fill: rgba(217, 93, 57, 0.22);
+    opacity: 0;
+    transition: opacity .18s ease, r .18s ease;
+  }
+  .map-pin.active .pin-halo { opacity: 1; }
+  .map-pin .pin-dot {
+    fill: #1F2A39;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    transition: fill .18s ease, transform .18s ease;
+  }
+  .map-pin.active .pin-dot { fill: #D95D39; }
+  .map-pin .pin-cnt {
+    fill: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .map-pin .pin-lbl {
+    fill: #1F2A39;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(255,255,255,0.92);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .map-pin.active .pin-lbl { fill: #C24124; }
+  .map-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 4px;
+    scrollbar-width: none;
+  }
+  .map-pills::-webkit-scrollbar { display: none; }
+  .map-pill {
+    flex: none;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .map-pill.active {
+    background: #D95D39;
+    border-color: #D95D39;
+    color: #FFFFFF;
+  }
+  .map-subpills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 8px 0 2px;
+  }
+  .map-subpill {
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: #F3F2EE;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .map-subpill.active {
+    background: #1F2A39;
+    color: #FFF9F0;
+  }
+  .map-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #F0EEEA;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .map-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .map-shop {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: #FAFAF8;
+    border: 1px solid #F0EEEA;
+    text-align: left;
+  }
+  .map-shop-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex: none;
+    background: #EFECE6;
+  }
+  .map-shop-body { flex: 1; min-width: 0; }
+  .map-shop-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .map-shop-meta { font-size: 11.5px; font-weight: 600; color: #6B7280; margin-top: 1px; }
+  .map-shop-memo {
+    font-size: 11.5px;
+    color: #5C6675;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .map-shop-badge {
+    flex: none;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #D95D39;
+  }
+  .map-shop-badge.mid { background: #C98A14; }
+  .map-shop-badge.pass { background: #8E99A8; color: #1F2A39; }
+
+
   /* ---------- bottom sheet ---------- */
   .sheet-backdrop {
     position: fixed;
@@ -928,6 +1100,181 @@ window.__yeottoImgErr = function(img) {
     showToast._timer = setTimeout(function () { t.classList.remove('show'); }, 1800);
   }
 
+  var selectedMapRegion = null;
+  var selectedMapSubArea = 'all';
+
+  var SEOUL_DISTRICTS = ['연남', '을지로', '성수', '강남', '홍대', '이태원', '종로', '명동', '잠실', '합정', '망원', '여의도', '신촌', '건대', '서울'];
+
+  var REGION_COORDS = {
+    '서울': { x: 118, y: 100, lx: 118, ly: 78 },
+    '수원': { x: 122, y: 132, lx: 84, ly: 136 },
+    '인천': { x: 86, y: 108, lx: 56, ly: 112 },
+    '속초': { x: 204, y: 66, lx: 235, ly: 66 },
+    '춘천': { x: 162, y: 82, lx: 162, ly: 62 },
+    '강릉': { x: 224, y: 102, lx: 256, ly: 106 },
+    '천안': { x: 124, y: 164, lx: 88, ly: 168 },
+    '대전': { x: 140, y: 196, lx: 102, ly: 199 },
+    '세종': { x: 126, y: 182, lx: 90, ly: 185 },
+    '청주': { x: 146, y: 174, lx: 180, ly: 178 },
+    '전주': { x: 124, y: 244, lx: 86, ly: 247 },
+    '광주': { x: 112, y: 294, lx: 75, ly: 298 },
+    '여수': { x: 154, y: 318, lx: 154, ly: 340 },
+    '목포': { x: 84, y: 318, lx: 52, ly: 322 },
+    '대구': { x: 208, y: 234, lx: 208, ly: 213 },
+    '안동': { x: 212, y: 184, lx: 246, ly: 188 },
+    '경주': { x: 246, y: 248, lx: 278, ly: 251 },
+    '포항': { x: 254, y: 226, lx: 286, ly: 228 },
+    '울산': { x: 248, y: 270, lx: 280, ly: 273 },
+    '부산': { x: 232, y: 296, lx: 266, ly: 300 },
+    '창원': { x: 198, y: 292, lx: 198, ly: 316 },
+    '제주': { x: 108, y: 382, lx: 144, ly: 386 }
+  };
+
+  function mapRegionOf(area) {
+    var a = (area || '').trim();
+    if (!a) return '기타';
+    if (SEOUL_DISTRICTS.indexOf(a) !== -1) return '서울';
+    if (REGION_COORDS[a]) return a;
+    return '기타';
+  }
+
+  function renderAreaMap(all) {
+    var sa = document.getElementById('statsAreas');
+    if (!all.length) {
+      sa.innerHTML = '<h3>지역별 지도</h3><div class="empty-chart">기록된 지역이 없어요</div>';
+      return;
+    }
+
+    var groups = {};
+    all.forEach(function (it) {
+      var r = mapRegionOf(it.area);
+      if (!groups[r]) groups[r] = [];
+      groups[r].push(it);
+    });
+
+    var regionKeys = Object.keys(groups).sort(function (a, b) {
+      return groups[b].length - groups[a].length || a.localeCompare(b, 'ko');
+    });
+
+    if (!selectedMapRegion || !groups[selectedMapRegion]) {
+      selectedMapRegion = regionKeys[0];
+      selectedMapSubArea = 'all';
+    }
+
+    // Simplified, crisp South Korea peninsula + Jeju SVG
+    var pinsSvg = regionKeys.filter(function (r) { return !!REGION_COORDS[r]; }).map(function (r) {
+      var c = REGION_COORDS[r];
+      var cnt = groups[r].length;
+      var rad = cnt >= 5 ? 14 : (cnt >= 3 ? 12.5 : 11);
+      var active = selectedMapRegion === r;
+      return '<g class="map-pin' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '" tabindex="0" role="button" aria-label="' + escHtml(r) + ' ' + cnt + '곳">' +
+        '<circle class="pin-halo" cx="' + c.x + '" cy="' + c.y + '" r="' + (rad + 7) + '"></circle>' +
+        '<circle class="pin-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + rad + '"></circle>' +
+        '<text class="pin-cnt" x="' + c.x + '" y="' + c.y + '">' + cnt + '</text>' +
+        '<text class="pin-lbl" x="' + c.lx + '" y="' + c.ly + '">' + escHtml(r) + '</text>' +
+      '</g>';
+    }).join('');
+
+    var mapSvg =
+      '<svg class="korea-map-svg" viewBox="0 0 320 420" role="img" aria-label="대한민국 지역별 맛집 지도">' +
+        // South Korea mainland silhouette
+        '<path class="korea-land" d="M108,42 L134,34 L162,28 L184,36 L196,54 L214,76 L232,108 L244,142 L252,174 L256,204 L262,226 L256,246 L258,266 L246,288 L232,304 L214,306 L196,314 L178,320 L162,326 L146,320 L128,326 L112,330 L96,326 L80,318 L76,298 L82,276 L88,256 L84,234 L88,214 L82,196 L72,182 L80,162 L92,146 L82,126 L76,108 L86,90 L98,74 L94,58 Z"></path>' +
+        // Ulleungdo & Dokdo subtle dots
+        '<circle class="korea-land" cx="292" cy="128" r="5"></circle>' +
+        '<circle class="korea-land" cx="306" cy="134" r="2.2"></circle>' +
+        // Jeju island
+        '<path class="korea-land" d="M74,386 C74,370 96,364 114,365 C132,366 144,374 142,386 C140,398 122,404 102,402 C82,400 74,394 74,386 Z"></path>' +
+        pinsSvg +
+      '</svg>';
+
+    var pillsHtml = regionKeys.map(function (r) {
+      var active = selectedMapRegion === r;
+      return '<button type="button" class="map-pill' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' + escHtml(r) + ' ' + groups[r].length + '</button>';
+    }).join('');
+
+    var regionItems = (groups[selectedMapRegion] || []).slice().sort(function (a, b) {
+      return totalVisits(b) - totalVisits(a);
+    });
+
+    // Sub-area chips when a region has multiple distinct neighborhoods (e.g. 서울: 성수, 연남, 을지로, 강남)
+    var subAreas = [];
+    regionItems.forEach(function (it) {
+      var a = (it.area || '').trim();
+      if (a && subAreas.indexOf(a) === -1) subAreas.push(a);
+    });
+    var showSub = subAreas.length > 1;
+    if (!showSub) selectedMapSubArea = 'all';
+    if (showSub && selectedMapSubArea !== 'all' && subAreas.indexOf(selectedMapSubArea) === -1) selectedMapSubArea = 'all';
+
+    var subHtml = '';
+    if (showSub) {
+      subHtml = '<div class="map-subpills">' +
+        '<button type="button" class="map-subpill' + (selectedMapSubArea === 'all' ? ' active' : '') + '" data-sub="all">전체 ' + regionItems.length + '</button>' +
+        subAreas.map(function (saName) {
+          var c = regionItems.filter(function (x) { return x.area === saName; }).length;
+          return '<button type="button" class="map-subpill' + (selectedMapSubArea === saName ? ' active' : '') + '" data-sub="' + escHtml(saName) + '">' + escHtml(saName) + ' ' + c + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
+    var shownItems = selectedMapSubArea === 'all'
+      ? regionItems
+      : regionItems.filter(function (x) { return x.area === selectedMapSubArea; });
+
+    var headingLabel = (selectedMapSubArea !== 'all' ? selectedMapRegion + ' · ' + selectedMapSubArea : selectedMapRegion) + ' 음식점';
+
+    sa.innerHTML =
+      '<div class="map-head"><h3>지역별 분포 지도</h3><span class="map-hint">핀을 눌러 보세요</span></div>' +
+      '<div class="korea-map-wrap">' + mapSvg + '</div>' +
+      '<div class="map-pills">' + pillsHtml + '</div>' +
+      subHtml +
+      '<div class="map-list-head"><span>' + escHtml(headingLabel) + '</span><span style="color:#D95D39">' + shownItems.length + '곳</span></div>' +
+      '<div class="map-list"></div>';
+
+    var listEl = sa.querySelector('.map-list');
+    shownItems.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-shop';
+      var thumb = item.photo
+        ? '<img class="map-shop-thumb" src="' + item.photo + '" alt="" loading="lazy" onerror="window.__yeottoImgErr(this)">'
+        : '<div class="map-shop-thumb" style="display:flex;align-items:center;justify-content:center;font-size:17px">🍽</div>';
+      var bCls = item.verdict === 'mid' ? ' mid' : (item.verdict === 'pass' ? ' pass' : '');
+      btn.innerHTML =
+        thumb +
+        '<div class="map-shop-body">' +
+          '<div class="map-shop-name">' + escHtml(item.name) + '</div>' +
+          '<div class="map-shop-meta">' + escHtml(metaLine(item)) + ' · ×' + totalVisits(item) + '</div>' +
+          '<div class="map-shop-memo">' + escHtml(item.memo || '한 줄 메모를 남겨 보세요') + '</div>' +
+        '</div>' +
+        '<span class="map-shop-badge' + bCls + '">' + (VLABEL[item.verdict] || '보통') + '</span>';
+      btn.addEventListener('click', function () { openDetail(item); });
+      listEl.appendChild(btn);
+    });
+
+    function selectRegion(r) {
+      selectedMapRegion = r;
+      selectedMapSubArea = 'all';
+      renderAreaMap(all);
+    }
+
+    sa.querySelectorAll('.map-pin, .map-pill').forEach(function (el) {
+      el.addEventListener('click', function () { selectRegion(el.dataset.region); });
+      if (el.classList.contains('map-pin')) {
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRegion(el.dataset.region); }
+        });
+      }
+    });
+
+    sa.querySelectorAll('.map-subpill').forEach(function (el) {
+      el.addEventListener('click', function () {
+        selectedMapSubArea = el.dataset.sub;
+        renderAreaMap(all);
+      });
+    });
+  }
+
   var editingBoardId = null;
   var confirmingDeleteBoardId = null;
 
@@ -1229,21 +1576,7 @@ window.__yeottoImgErr = function(img) {
         '</div>';
       }).join('') + '</div>' : '<div class="empty-chart">보드가 없어요</div>');
 
-    // Area bar chart
-    var areaRows = areas.map(function (a) {
-      return { label: a, cnt: all.filter(function (i) { return i.area === a; }).length };
-    }).sort(function (a, b) { return b.cnt - a.cnt || a.label.localeCompare(b.label, 'ko'); });
-    var aMax = Math.max(1, areaRows.reduce(function (m, x) { return Math.max(m, x.cnt); }, 0));
-    var sa = document.getElementById('statsAreas');
-    sa.innerHTML = '<h3>지역별 분포</h3>' + (areaRows.length ? '<div class="hbar-list">' +
-      areaRows.map(function (r) {
-        var pct = Math.round((r.cnt / aMax) * 100);
-        return '<div class="hbar-row">' +
-          '<span class="hbar-label">' + escHtml(r.label) + '</span>' +
-          '<div class="hbar-track"><div class="hbar-fill" style="width:' + pct + '%"></div></div>' +
-          '<span class="hbar-val">' + r.cnt + '곳</span>' +
-        '</div>';
-      }).join('') + '</div>' : '<div class="empty-chart">기록된 지역이 없어요</div>');
+    renderAreaMap(all);
   }
 
   function getHiddenSeeds() {
