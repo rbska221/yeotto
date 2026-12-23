@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="여또 (3I 어닝) — 우리 동네 단골 지도">
-<meta property="og:description" content="국내 15곳·해외 5곳 예시 포함 · 오늘 뭐 먹지 바로 뽑기">
+<meta property="og:description" content="전국구 15곳 예시 포함 · 오늘 뭐 먹지 바로 뽑기">
 <meta property="og:image" content="https://rbska221.github.io/yeotto/og-image.png">
 <meta property="og:url" content="https://rbska221.github.io/yeotto/3i/">
 <meta name="twitter:card" content="summary_large_image">
@@ -1029,11 +1029,6 @@
     <div class="page-pad">
       <h1 class="page-title">통계</h1>
       <p class="page-sub">한눈에 보는 내 단골 대시보드</p>
-      <div class="scope-tabs" id="statsScopeTabs" role="tablist" aria-label="통계 범위">
-        <button type="button" class="scope-tab active" data-stats-scope="all">전체</button>
-        <button type="button" class="scope-tab" data-stats-scope="domestic">국내</button>
-        <button type="button" class="scope-tab" data-stats-scope="overseas">해외</button>
-      </div>
       <div class="kpi-grid" id="statsKpis"></div>
       <div class="panel" id="statsVerdict"></div>
       <div class="panel" id="statsCat"></div>
@@ -1050,10 +1045,10 @@
       <p class="page-sub">전국구 예시 데이터와 저장 관리</p>
       <div class="panel">
         <h3>예시 데이터</h3>
-        <p style="font-size:13px;color:var(--meta);line-height:1.5;margin-bottom:12px;">현재 국내 15곳·해외 5곳 예시가 들어 있어요. 언제든 비우거나 다시 불러올 수 있어요.</p>
+        <p style="font-size:13px;color:var(--meta);line-height:1.5;margin-bottom:12px;">현재 전국구 15곳 예시가 들어 있어요. 언제든 비우거나 다시 불러올 수 있어요.</p>
         <div class="btn-row">
           <button type="button" class="btn-soft" id="hideSeedsBtn">예시 비우기</button>
-          <button type="button" class="btn-dark" id="showSeedsBtn">예시 20곳 다시 보기</button>
+          <button type="button" class="btn-dark" id="showSeedsBtn">예시 15곳 다시 보기</button>
         </div>
       </div>
       <div class="panel">
@@ -1094,13 +1089,6 @@
       <div class="field">
         <label>가게 이름</label>
         <input type="text" class="input" id="fName" required maxlength="30" placeholder="예: 을지로 칼국수">
-      </div>
-      <div class="field">
-        <label>구분</label>
-        <div class="seg-2" id="scopeSeg">
-          <button type="button" data-scope="domestic" class="on-scope">국내</button>
-          <button type="button" data-scope="overseas">해외</button>
-        </div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -1206,11 +1194,6 @@ window.__yeottoImgErr = function(img) {
     { id: 'seed-12', photo: '../assets/gwangju-oritang.jpg', name: '유동 미나리 오리탕', area: '광주', cat: 'food', group: 'team', verdict: 'good', memo: '들깨 국물 진하고 미나리 추가 필수', baseVisits: 2, isSeed: true },
     { id: 'seed-13', photo: '../assets/sokcho-chicken.jpg', name: '중앙시장 닭강정', area: '속초', cat: 'food', group: 'couple', verdict: 'mid', memo: '식어도 바삭하지만 조금 달달한 편이에요', baseVisits: 1, isSeed: true },
     { id: 'seed-14', photo: '../assets/gyeongju-hanok.jpg', name: '황리단 한옥 다방', area: '경주', cat: 'cafe', group: 'couple', verdict: 'good', memo: '마당 햇살 좋고 말차 라떼 깔끔해요', baseVisits: 2, isSeed: true },
-    { id: 'seed-16', photo: '../assets/yeonnam-gomtang.jpg', name: '시부야 시오 라멘', scope: 'overseas', area: '도쿄', cat: 'food', group: 'couple', verdict: 'good', memo: '담백한 소금 육수에 챠슈 부드러워요 · 혼밥도 편함', baseVisits: 2, isSeed: true },
-    { id: 'seed-17', photo: '../assets/roastery-handdrip.jpg', name: '나카메구로 드립 바', scope: 'overseas', area: '도쿄', cat: 'cafe', group: 'solo', verdict: 'good', memo: '아침 햇살 좋고 핸드드립 밸런스 훌륭해요', baseVisits: 1, isSeed: true },
-    { id: 'seed-18', photo: '../assets/ulji-jeyuk.jpg', name: '도톤보리 야키니쿠', scope: 'overseas', area: '오사카', cat: 'food', group: 'couple', verdict: 'mid', memo: '고기 질은 좋은데 피크 시간 웨이팅이 좀 길어요', baseVisits: 1, isSeed: true },
-    { id: 'seed-19', photo: '../assets/alley-pasta.jpg', name: '난징루 샤오롱바오', scope: 'overseas', area: '상하이', cat: 'food', group: 'couple', verdict: 'good', memo: '육즙 가득하고 생강 채랑 먹으면 깔끔해요', baseVisits: 2, isSeed: true },
-    { id: 'seed-20', photo: '../assets/suwon-galbi.jpg', name: '왕푸징 베이징 덕', scope: 'overseas', area: '베이징', cat: 'food', group: 'team', verdict: 'good', memo: '껍질 바삭하고 춘장 소스 조합이 최고예요', baseVisits: 1, isSeed: true },
     { id: 'seed-15', photo: '../assets/suwon-galbi.jpg', name: '화성 숯불 왕갈비', area: '수원', cat: 'food', group: 'team', verdict: 'good', memo: '양념 과하게 달지 않고 육즙 살아 있음', baseVisits: 3, isSeed: true }
   ];
 
@@ -1414,50 +1397,16 @@ window.__yeottoImgErr = function(img) {
     return a || '기타';
   }
 
-  function renderAreaMap(allInScope, fullAll) {
+  function renderAreaMap(all) {
     var sa = document.getElementById('statsAreas');
-    var activeMapMode = statsScope === 'overseas' ? 'overseas' : (statsScope === 'domestic' ? 'domestic' : mapMode);
-    var mapToggleHtml = statsScope === 'all'
-      ? '<div class="map-scope-mini">' +
-          '<button type="button" class="map-scope-btn' + (activeMapMode === 'domestic' ? ' active' : '') + '" data-mm="domestic">국내</button>' +
-          '<button type="button" class="map-scope-btn' + (activeMapMode === 'overseas' ? ' active' : '') + '" data-mm="overseas">해외</button>' +
-        '</div>'
-      : '<span class="map-hint">' + (activeMapMode === 'overseas' ? '나라를 눌러 보세요' : '지역을 눌러 보세요') + '</span>';
-
-    var sourceItems = activeMapMode === 'overseas'
-      ? (fullAll || allInScope).filter(function (i) { return itemScope(i) === 'overseas'; })
-      : (fullAll || allInScope).filter(function (i) { return itemScope(i) === 'domestic'; });
-
-    if (!sourceItems.length) {
-      var emptyMsg = activeMapMode === 'overseas'
-        ? '아직 해외 맛집 기록이 없어요.<br>여행지 맛집을 추가하면 해외 지역별로 모아 볼 수 있어요.'
-        : '아직 국내 기록이 없어요.';
-      sa.innerHTML =
-        '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 지역별 보기') + '</h3>' + mapToggleHtml + '</div>' +
-        '<div class="empty-chart">' + emptyMsg +
-          (activeMapMode === 'overseas' ? '<div><button type="button" class="empty-overseas-cta" id="addOverseasBtn">+ 해외 맛집 기록하기</button></div>' : '') +
-        '</div>';
-      sa.querySelectorAll('.map-scope-btn').forEach(function (el) {
-        el.addEventListener('click', function () {
-          mapMode = el.dataset.mm;
-          selectedMapRegion = null;
-          selectedMapSubArea = 'all';
-          renderAreaMap(allInScope, fullAll);
-        });
-      });
-      var ovBtn = document.getElementById('addOverseasBtn');
-      if (ovBtn) {
-        ovBtn.addEventListener('click', function () {
-          openForm(null);
-          setDraftScope('overseas');
-        });
-      }
+    if (!all.length) {
+      sa.innerHTML = '<h3>지역별 보기</h3><div class="empty-chart">기록된 지역이 없어요</div>';
       return;
     }
 
     var groups = {};
-    sourceItems.forEach(function (it) {
-      var r = activeMapMode === 'overseas' ? countryOfArea(it.area) : mapRegionOf(it.area);
+    all.forEach(function (it) {
+      var r = mapRegionOf(it.area);
       if (!groups[r]) groups[r] = [];
       groups[r].push(it);
     });
@@ -1484,25 +1433,12 @@ window.__yeottoImgErr = function(img) {
     if (!showSub) selectedMapSubArea = 'all';
     if (showSub && selectedMapSubArea !== 'all' && subAreas.indexOf(selectedMapSubArea) === -1) selectedMapSubArea = 'all';
 
-    var selectorHtml = '';
-    if (activeMapMode === 'overseas') {
-      selectorHtml = '<div class="country-grid">' +
-        regionKeys.map(function (country) {
-          var active = selectedMapRegion === country;
-          return '<button type="button" class="country-card' + (active ? ' active' : '') + '" data-region="' + escHtml(country) + '">' +
-            '<span class="country-name">' + escHtml(country) + '</span>' +
-            '<span class="country-cnt">' + groups[country].length + '곳</span>' +
-          '</button>';
-        }).join('') +
-      '</div>';
-    } else {
-      selectorHtml = '<div class="map-pills" style="padding-top:2px">' +
-        regionKeys.map(function (r) {
-          var active = selectedMapRegion === r;
-          return '<button type="button" class="map-pill' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' + escHtml(r) + ' ' + groups[r].length + '</button>';
-        }).join('') +
-      '</div>';
-    }
+    var selectorHtml = '<div class="map-pills" style="padding-top:2px">' +
+      regionKeys.map(function (r) {
+        var active = selectedMapRegion === r;
+        return '<button type="button" class="map-pill' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' + escHtml(r) + ' ' + groups[r].length + '</button>';
+      }).join('') +
+    '</div>';
 
     var subHtml = '';
     if (showSub) {
@@ -1520,11 +1456,11 @@ window.__yeottoImgErr = function(img) {
       : regionItems.filter(function (x) { return x.area === selectedMapSubArea; });
 
     var headingLabel = (selectedMapSubArea !== 'all' ? selectedMapRegion + ' · ' + selectedMapSubArea : selectedMapRegion) + ' 음식점';
-    var gmapQuery = (selectedMapSubArea !== 'all' ? (activeMapMode === 'overseas' ? selectedMapRegion + ' ' + selectedMapSubArea : selectedMapSubArea) : selectedMapRegion) + ' 맛집';
+    var gmapQuery = (selectedMapSubArea !== 'all' ? selectedMapSubArea : selectedMapRegion) + ' 맛집';
     var gmapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(gmapQuery);
 
     sa.innerHTML =
-      '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 지역별 보기') + '</h3>' + mapToggleHtml + '</div>' +
+      '<div class="map-head"><h3>지역별 보기</h3><span class="map-hint">지역을 눌러 보세요</span></div>' +
       selectorHtml +
       subHtml +
       '<div class="map-list-head">' +
@@ -1554,29 +1490,18 @@ window.__yeottoImgErr = function(img) {
       listEl.appendChild(btn);
     });
 
-    function selectRegion(r) {
-      selectedMapRegion = r;
-      selectedMapSubArea = 'all';
-      renderAreaMap(allInScope, fullAll);
-    }
-
-    sa.querySelectorAll('.map-scope-btn').forEach(function (el) {
+    sa.querySelectorAll('.map-pill').forEach(function (el) {
       el.addEventListener('click', function () {
-        mapMode = el.dataset.mm;
-        selectedMapRegion = null;
+        selectedMapRegion = el.dataset.region;
         selectedMapSubArea = 'all';
-        renderAreaMap(allInScope, fullAll);
+        renderAreaMap(all);
       });
-    });
-
-    sa.querySelectorAll('.map-pill, .country-card').forEach(function (el) {
-      el.addEventListener('click', function () { selectRegion(el.dataset.region); });
     });
 
     sa.querySelectorAll('.map-subpill').forEach(function (el) {
       el.addEventListener('click', function () {
         selectedMapSubArea = el.dataset.sub;
-        renderAreaMap(allInScope, fullAll);
+        renderAreaMap(all);
       });
     });
   }
@@ -1761,14 +1686,7 @@ window.__yeottoImgErr = function(img) {
     });
   }
 
-  function renderStatsDashboard(fullAll, boards, allAreas) {
-    var all = statsScope === 'all' ? fullAll : fullAll.filter(function (i) { return itemScope(i) === statsScope; });
-    var areaSet = {};
-    all.forEach(function (i) { if (i.area) areaSet[i.area] = true; });
-    var areas = Object.keys(areaSet).sort();
-    document.querySelectorAll('#statsScopeTabs .scope-tab').forEach(function (t) {
-      t.classList.toggle('active', t.dataset.statsScope === statsScope);
-    });
+  function renderStatsDashboard(all, boards, areas) {
     var total = all.length;
     var goodCnt = all.filter(function (i) { return i.verdict === 'good'; }).length;
     var midCnt = all.filter(function (i) { return i.verdict === 'mid'; }).length;
@@ -1889,7 +1807,7 @@ window.__yeottoImgErr = function(img) {
         '</div>';
       }).join('') + '</div>' : '<div class="empty-chart">보드가 없어요</div>');
 
-    renderAreaMap(all, fullAll);
+    renderAreaMap(all);
   }
 
   function getHiddenSeeds() { return localStorage.getItem('y3i:hideSeeds') === '1'; }
@@ -1935,55 +1853,25 @@ window.__yeottoImgErr = function(img) {
       tabsEl.appendChild(btn);
     });
 
-    // Area select (전체 / 국내 전체 / 해외 전체 + 지역별)
     var areaMap = {};
-    var domMap = {};
-    var ovMap = {};
-    all.forEach(function (it) {
-      if (!it.area) return;
-      areaMap[it.area] = true;
-      if (itemScope(it) === 'overseas') ovMap[it.area] = true;
-      else domMap[it.area] = true;
-    });
+    all.forEach(function (it) { if (it.area) areaMap[it.area] = true; });
     var areas = Object.keys(areaMap).sort();
-    var domAreas = Object.keys(domMap).sort();
-    var ovAreas = Object.keys(ovMap).sort();
-    if (areaFilter !== 'all' && areaFilter !== '__domestic__' && areaFilter !== '__overseas__' && !areaMap[areaFilter]) {
+    if (areaFilter !== 'all' && !areaMap[areaFilter]) {
       areaFilter = 'all';
       sessionStorage.setItem('y3i_area', 'all');
     }
     var sel = document.getElementById('areaSelect');
-    sel.innerHTML =
-      '<option value="all">전체 지역</option>' +
-      '<option value="__domestic__">국내 전체</option>' +
-      '<option value="__overseas__">해외 전체</option>';
-    if (domAreas.length) {
-      var gDom = document.createElement('optgroup');
-      gDom.label = '국내';
-      domAreas.forEach(function (a) {
-        var opt = document.createElement('option');
-        opt.value = a; opt.textContent = a;
-        gDom.appendChild(opt);
-      });
-      sel.appendChild(gDom);
-    }
-    if (ovAreas.length) {
-      var gOv = document.createElement('optgroup');
-      gOv.label = '해외';
-      ovAreas.forEach(function (a) {
-        var opt = document.createElement('option');
-        opt.value = a; opt.textContent = a;
-        gOv.appendChild(opt);
-      });
-      sel.appendChild(gOv);
-    }
+    sel.innerHTML = '<option value="all">전체 지역</option>';
+    areas.forEach(function (a) {
+      var opt = document.createElement('option');
+      opt.value = a; opt.textContent = a;
+      sel.appendChild(opt);
+    });
     sel.value = areaFilter;
 
     var filtered = all.filter(function (it) {
       if (boardFilter !== 'all' && it.group !== boardFilter) return false;
-      if (areaFilter === '__domestic__' && itemScope(it) !== 'domestic') return false;
-      if (areaFilter === '__overseas__' && itemScope(it) !== 'overseas') return false;
-      if (areaFilter !== 'all' && areaFilter !== '__domestic__' && areaFilter !== '__overseas__' && it.area !== areaFilter) return false;
+      if (areaFilter !== 'all' && it.area !== areaFilter) return false;
       return true;
     });
 
@@ -2050,8 +1938,7 @@ window.__yeottoImgErr = function(img) {
     document.getElementById('formTitle').textContent = item ? '기록 수정' : '새 기록 남기기';
     document.getElementById('editId').value = item ? item.id : '';
     document.getElementById('fName').value = item ? item.name : '';
-    setDraftScope(item ? itemScope(item) : (areaFilter === '__overseas__' ? 'overseas' : 'domestic'));
-    document.getElementById('fArea').value = item ? (item.area || '') : ((areaFilter !== 'all' && areaFilter !== '__domestic__' && areaFilter !== '__overseas__') ? areaFilter : '');
+    document.getElementById('fArea').value = item ? (item.area || '') : (areaFilter !== 'all' ? areaFilter : '');
     document.getElementById('fCat').value = item ? (item.cat || 'food') : 'food';
     document.getElementById('fBoard').value = item ? (item.group || 'team') : (boardFilter !== 'all' ? boardFilter : 'team');
     document.getElementById('fMemo').value = item ? (item.memo || '') : '';
@@ -2133,8 +2020,7 @@ window.__yeottoImgErr = function(img) {
     var obj = {
       id: id,
       name: document.getElementById('fName').value.trim(),
-      scope: draftScope,
-      area: document.getElementById('fArea').value.trim() || (draftScope === 'overseas' ? '해외' : '전국'),
+      area: document.getElementById('fArea').value.trim() || '전국',
       cat: document.getElementById('fCat').value,
       group: document.getElementById('fBoard').value,
       verdict: draftVerdict,
@@ -2195,7 +2081,7 @@ window.__yeottoImgErr = function(img) {
   document.getElementById('showSeedsBtn').addEventListener('click', function () {
     localStorage.removeItem('y3i:hideSeeds');
     localStorage.removeItem('y3i:delSeeds');
-    showToast('예시 20곳 다시 불러왔어요');
+    showToast('전국구 15곳 다시 불러왔어요');
     render();
   });
   document.querySelectorAll('.tab').forEach(function (t) {
@@ -2316,20 +2202,6 @@ window.__yeottoImgErr = function(img) {
       }
     };
     reader.readAsText(file, 'utf-8');
-  });
-
-  document.querySelectorAll('#scopeSeg button').forEach(function (b) {
-    b.addEventListener('click', function () { setDraftScope(b.dataset.scope); });
-  });
-  document.querySelectorAll('#statsScopeTabs .scope-tab').forEach(function (t) {
-    t.addEventListener('click', function () {
-      statsScope = t.dataset.statsScope;
-      if (statsScope === 'overseas') mapMode = 'overseas';
-      else if (statsScope === 'domestic') mapMode = 'domestic';
-      selectedMapRegion = null;
-      selectedMapSubArea = 'all';
-      render();
-    });
   });
 
   render();
