@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="여또 (3I 어닝) — 우리 동네 단골 지도">
-<meta property="og:description" content="전국구 15곳 예시 포함 · 오늘 뭐 먹지 바로 뽑기">
+<meta property="og:description" content="국내 15곳·해외 5곳 예시 포함 · 오늘 뭐 먹지 바로 뽑기">
 <meta property="og:image" content="https://rbska221.github.io/yeotto/og-image.png">
 <meta property="og:url" content="https://rbska221.github.io/yeotto/3i/">
 <meta name="twitter:card" content="summary_large_image">
@@ -1039,10 +1039,10 @@
       <p class="page-sub">전국구 예시 데이터와 저장 관리</p>
       <div class="panel">
         <h3>예시 데이터</h3>
-        <p style="font-size:13px;color:var(--meta);line-height:1.5;margin-bottom:12px;">현재 전국구 15곳 예시가 들어 있어요. 언제든 비우거나 다시 불러올 수 있어요.</p>
+        <p style="font-size:13px;color:var(--meta);line-height:1.5;margin-bottom:12px;">현재 국내 15곳·해외 5곳 예시가 들어 있어요. 언제든 비우거나 다시 불러올 수 있어요.</p>
         <div class="btn-row">
           <button type="button" class="btn-soft" id="hideSeedsBtn">예시 비우기</button>
-          <button type="button" class="btn-dark" id="showSeedsBtn">예시 15곳 다시 보기</button>
+          <button type="button" class="btn-dark" id="showSeedsBtn">예시 20곳 다시 보기</button>
         </div>
       </div>
       <div class="panel">
@@ -1195,6 +1195,11 @@ window.__yeottoImgErr = function(img) {
     { id: 'seed-12', photo: '../assets/gwangju-oritang.jpg', name: '유동 미나리 오리탕', area: '광주', cat: 'food', group: 'team', verdict: 'good', memo: '들깨 국물 진하고 미나리 추가 필수', baseVisits: 2, isSeed: true },
     { id: 'seed-13', photo: '../assets/sokcho-chicken.jpg', name: '중앙시장 닭강정', area: '속초', cat: 'food', group: 'couple', verdict: 'mid', memo: '식어도 바삭하지만 조금 달달한 편이에요', baseVisits: 1, isSeed: true },
     { id: 'seed-14', photo: '../assets/gyeongju-hanok.jpg', name: '황리단 한옥 다방', area: '경주', cat: 'cafe', group: 'couple', verdict: 'good', memo: '마당 햇살 좋고 말차 라떼 깔끔해요', baseVisits: 2, isSeed: true },
+    { id: 'seed-16', photo: '../assets/yeonnam-gomtang.jpg', name: '시부야 시오 라멘', scope: 'overseas', area: '도쿄', cat: 'food', group: 'couple', verdict: 'good', memo: '담백한 소금 육수에 챠슈 부드러워요 · 혼밥도 편함', baseVisits: 2, isSeed: true },
+    { id: 'seed-17', photo: '../assets/roastery-handdrip.jpg', name: '나카메구로 드립 바', scope: 'overseas', area: '도쿄', cat: 'cafe', group: 'solo', verdict: 'good', memo: '아침 햇살 좋고 핸드드립 밸런스 훌륭해요', baseVisits: 1, isSeed: true },
+    { id: 'seed-18', photo: '../assets/ulji-jeyuk.jpg', name: '도톤보리 야키니쿠', scope: 'overseas', area: '오사카', cat: 'food', group: 'couple', verdict: 'mid', memo: '고기 질은 좋은데 피크 시간 웨이팅이 좀 길어요', baseVisits: 1, isSeed: true },
+    { id: 'seed-19', photo: '../assets/alley-pasta.jpg', name: '난징루 샤오롱바오', scope: 'overseas', area: '상하이', cat: 'food', group: 'couple', verdict: 'good', memo: '육즙 가득하고 생강 채랑 먹으면 깔끔해요', baseVisits: 2, isSeed: true },
+    { id: 'seed-20', photo: '../assets/suwon-galbi.jpg', name: '왕푸징 베이징 덕', scope: 'overseas', area: '베이징', cat: 'food', group: 'team', verdict: 'good', memo: '껍질 바삭하고 춘장 소스 조합이 최고예요', baseVisits: 1, isSeed: true },
     { id: 'seed-15', photo: '../assets/suwon-galbi.jpg', name: '화성 숯불 왕갈비', area: '수원', cat: 'food', group: 'team', verdict: 'good', memo: '양념 과하게 달지 않고 육즙 살아 있음', baseVisits: 3, isSeed: true }
   ];
 
@@ -1334,15 +1339,79 @@ window.__yeottoImgErr = function(img) {
     '</div>';
   }
 
+  var COUNTRY_MAP_DEFS = {
+    '일본': {
+      viewBox: '0 0 320 360',
+      label: '일본 지역별 맛집 지도',
+      paths: [
+        // Hokkaido
+        'M214,34 L254,28 L280,46 L272,72 L244,78 L218,68 Z',
+        // Honshu
+        'M212,92 L226,104 L222,134 L216,162 L218,194 L196,216 L168,226 L138,222 L112,216 L90,224 L84,210 L106,196 L134,192 L162,188 L184,174 L192,146 L196,118 Z',
+        // Shikoku
+        'M118,238 L148,232 L156,248 L128,256 Z',
+        // Kyushu
+        'M68,236 L94,238 L92,270 L78,290 L62,274 Z',
+        // Okinawa
+        'M42,324 L56,318 L60,328 L44,334 Z'
+      ],
+      coords: {
+        '삿포로': { x: 242, y: 54, lx: 242, ly: 36 },
+        '도쿄': { x: 204, y: 184, lx: 242, ly: 187 },
+        '나고야': { x: 174, y: 204, lx: 174, ly: 226 },
+        '교토': { x: 152, y: 204, lx: 132, ly: 186 },
+        '오사카': { x: 146, y: 214, lx: 112, ly: 218 },
+        '후쿠오카': { x: 80, y: 248, lx: 46, ly: 251 },
+        '오키나와': { x: 50, y: 326, lx: 88, ly: 330 }
+      }
+    },
+    '중국': {
+      viewBox: '0 0 340 270',
+      label: '중국 지역별 맛집 지도',
+      paths: [
+        // Mainland China stylized silhouette
+        'M42,96 L78,66 L124,58 L166,64 L208,42 L254,32 L286,48 L280,82 L256,96 L246,118 L266,138 L272,164 L258,192 L236,214 L206,226 L176,222 L148,214 L120,204 L92,190 L66,168 L44,136 Z',
+        // Hainan
+        'M202,240 L218,236 L220,248 L204,250 Z'
+      ],
+      coords: {
+        '베이징': { x: 232, y: 92, lx: 232, ly: 72 },
+        '칭다오': { x: 254, y: 116, lx: 288, ly: 119 },
+        '상하이': { x: 266, y: 148, lx: 298, ly: 151 },
+        '시안': { x: 192, y: 136, lx: 162, ly: 139 },
+        '청두': { x: 162, y: 162, lx: 130, ly: 165 },
+        '광저우': { x: 228, y: 204, lx: 194, ly: 208 },
+        '선전': { x: 238, y: 210, lx: 270, ly: 214 },
+        '홍콩': { x: 242, y: 216, lx: 274, ly: 226 }
+      }
+    }
+  };
+
+  function countryOfArea(area) {
+    var a = (area || '').trim();
+    if (['일본','도쿄','오사카','교토','후쿠오카','삿포로','오키나와','나고야'].some(function (k) { return a.indexOf(k) !== -1; })) return '일본';
+    if (['중국','상하이','베이징','칭다오','시안','청두','광저우','선전','홍콩','마카오'].some(function (k) { return a.indexOf(k) !== -1; })) return '중국';
+    if (['대만','타이베이','가오슝'].some(function (k) { return a.indexOf(k) !== -1; })) return '대만';
+    if (['태국','방콕','치앙마이','푸켓'].some(function (k) { return a.indexOf(k) !== -1; })) return '태국';
+    if (['베트남','다낭','호치민','하노이'].some(function (k) { return a.indexOf(k) !== -1; })) return '베트남';
+    if (['미국','뉴욕','LA','로스앤젤레스','샌프란시스코','시카고','시애틀','하와이'].some(function (k) { return a.indexOf(k) !== -1; })) return '미국';
+    if (['프랑스','파리'].some(function (k) { return a.indexOf(k) !== -1; })) return '프랑스';
+    if (['영국','런던'].some(function (k) { return a.indexOf(k) !== -1; })) return '영국';
+    if (['이탈리아','로마','밀라노','피렌체'].some(function (k) { return a.indexOf(k) !== -1; })) return '이탈리아';
+    if (['스페인','바르셀로나','마드리드'].some(function (k) { return a.indexOf(k) !== -1; })) return '스페인';
+    if (['싱가포르'].some(function (k) { return a.indexOf(k) !== -1; })) return '싱가포르';
+    return a || '기타';
+  }
+
   function renderAreaMap(allInScope, fullAll) {
     var sa = document.getElementById('statsAreas');
     var activeMapMode = statsScope === 'overseas' ? 'overseas' : (statsScope === 'domestic' ? 'domestic' : mapMode);
     var mapToggleHtml = statsScope === 'all'
       ? '<div class="map-scope-mini">' +
           '<button type="button" class="map-scope-btn' + (activeMapMode === 'domestic' ? ' active' : '') + '" data-mm="domestic">국내 지도</button>' +
-          '<button type="button" class="map-scope-btn' + (activeMapMode === 'overseas' ? ' active' : '') + '" data-mm="overseas">해외 지역</button>' +
+          '<button type="button" class="map-scope-btn' + (activeMapMode === 'overseas' ? ' active' : '') + '" data-mm="overseas">해외 지도</button>' +
         '</div>'
-      : '<span class="map-hint">' + (activeMapMode === 'overseas' ? '지역을 눌러 보세요' : '핀을 눌러 보세요') + '</span>';
+      : '<span class="map-hint">' + (activeMapMode === 'overseas' ? '나라를 눌러 지도를 열어 보세요' : '핀을 눌러 보세요') + '</span>';
 
     var sourceItems = activeMapMode === 'overseas'
       ? (fullAll || allInScope).filter(function (i) { return itemScope(i) === 'overseas'; })
@@ -1350,10 +1419,10 @@ window.__yeottoImgErr = function(img) {
 
     if (!sourceItems.length) {
       var emptyMsg = activeMapMode === 'overseas'
-        ? '아직 해외 맛집 기록이 없어요.<br>여행지 맛집을 추가하면 해외 지역별로 모아 볼 수 있어요.'
+        ? '아직 해외 맛집 기록이 없어요.<br>여행지 맛집을 추가하면 나라별 지도가 열려요.'
         : '아직 국내 기록이 없어요.';
       sa.innerHTML =
-        '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
+        '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 나라별 지도' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
         '<div class="empty-chart">' + emptyMsg +
           (activeMapMode === 'overseas' ? '<div><button type="button" class="empty-overseas-cta" id="addOverseasBtn">+ 해외 맛집 기록하기</button></div>' : '') +
         '</div>';
@@ -1375,9 +1444,10 @@ window.__yeottoImgErr = function(img) {
       return;
     }
 
+    // Domestic = Korea map by region / Overseas = Country cards -> Country-only map by city
     var groups = {};
     sourceItems.forEach(function (it) {
-      var r = activeMapMode === 'overseas' ? ((it.area || '').trim() || '해외') : mapRegionOf(it.area);
+      var r = activeMapMode === 'overseas' ? countryOfArea(it.area) : mapRegionOf(it.area);
       if (!groups[r]) groups[r] = [];
       groups[r].push(it);
     });
@@ -1391,19 +1461,74 @@ window.__yeottoImgErr = function(img) {
       selectedMapSubArea = 'all';
     }
 
+    var regionItems = (groups[selectedMapRegion] || []).slice().sort(function (a, b) {
+      return totalVisits(b) - totalVisits(a);
+    });
+
+    var subAreas = [];
+    regionItems.forEach(function (it) {
+      var a = (it.area || '').trim();
+      if (a && subAreas.indexOf(a) === -1) subAreas.push(a);
+    });
+    var showSub = subAreas.length > 1;
+    if (!showSub) selectedMapSubArea = 'all';
+    if (showSub && selectedMapSubArea !== 'all' && subAreas.indexOf(selectedMapSubArea) === -1) selectedMapSubArea = 'all';
+
     var bodyHtml = '';
     if (activeMapMode === 'overseas') {
-      // No world map — clean selectable overseas country/city cards
-      bodyHtml = '<div class="country-grid">' +
-        regionKeys.map(function (r) {
-          var active = selectedMapRegion === r;
-          return '<button type="button" class="country-card' + (active ? ' active' : '') + '" data-region="' + escHtml(r) + '">' +
-            '<span class="country-name">' + escHtml(r) + '</span>' +
-            '<span class="country-cnt">' + groups[r].length + '곳</span>' +
+      var countryCardsHtml = '<div class="country-grid" style="margin-bottom:10px">' +
+        regionKeys.map(function (country) {
+          var active = selectedMapRegion === country;
+          return '<button type="button" class="country-card' + (active ? ' active' : '') + '" data-region="' + escHtml(country) + '">' +
+            '<span class="country-name">' + escHtml(country) + '</span>' +
+            '<span class="country-cnt">' + groups[country].length + '곳</span>' +
           '</button>';
         }).join('') +
       '</div>';
+
+      var cdef = COUNTRY_MAP_DEFS[selectedMapRegion];
+      var gmapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selectedMapRegion + (selectedMapSubArea !== 'all' ? ' ' + selectedMapSubArea : '') + ' 맛집');
+      if (cdef) {
+        // City pins inside this country map
+        var cityCounts = {};
+        regionItems.forEach(function (it) {
+          var city = (it.area || '').trim();
+          cityCounts[city] = (cityCounts[city] || 0) + 1;
+        });
+        var cityPins = Object.keys(cityCounts).filter(function (c) { return !!cdef.coords[c]; }).map(function (city) {
+          var pt = cdef.coords[city];
+          var cnt = cityCounts[city];
+          var isAct = selectedMapSubArea === city || (selectedMapSubArea === 'all');
+          var isSel = selectedMapSubArea === city;
+          var rad = cnt >= 3 ? 13 : 11;
+          return '<g class="map-pin' + (isSel ? ' active' : '') + '" data-city="' + escHtml(city) + '" tabindex="0" role="button" aria-label="' + escHtml(city) + ' ' + cnt + '곳" style="opacity:' + (isAct ? '1' : '0.45') + '">' +
+            '<circle class="pin-halo" cx="' + pt.x + '" cy="' + pt.y + '" r="' + (rad + 7) + '"></circle>' +
+            '<circle class="pin-dot" cx="' + pt.x + '" cy="' + pt.y + '" r="' + rad + '"></circle>' +
+            '<text class="pin-cnt" x="' + pt.x + '" y="' + pt.y + '">' + cnt + '</text>' +
+            '<text class="pin-lbl" x="' + pt.lx + '" y="' + pt.ly + '">' + escHtml(city) + '</text>' +
+          '</g>';
+        }).join('');
+
+        var cPaths = cdef.paths.map(function (d) { return '<path class="korea-land" d="' + d + '"></path>'; }).join('');
+        bodyHtml = countryCardsHtml +
+          '<div class="korea-map-wrap">' +
+            '<div class="local-map-head" style="padding:2px 6px 0">' +
+              '<span class="local-map-title">' + escHtml(selectedMapRegion) + ' 지도</span>' +
+              '<a class="local-map-link" href="' + gmapUrl + '" target="_blank" rel="noopener">실제 지도로 열기 ↗</a>' +
+            '</div>' +
+            '<svg class="korea-map-svg" viewBox="' + cdef.viewBox + '" role="img" aria-label="' + escHtml(cdef.label) + '">' +
+              cPaths + cityPins +
+            '</svg>' +
+          '</div>';
+      } else {
+        bodyHtml = countryCardsHtml +
+          '<div class="local-map-head" style="padding:4px 2px 0">' +
+            '<span class="local-map-title">' + escHtml(selectedMapRegion) + ' 지역</span>' +
+            '<a class="local-map-link" href="' + gmapUrl + '" target="_blank" rel="noopener">실제 지도로 열기 ↗</a>' +
+          '</div>';
+      }
     } else {
+      // Domestic Korea map (clean: Korea map + city pills + restaurant list)
       var pinsSvg = regionKeys.filter(function (r) { return !!REGION_COORDS[r]; }).map(function (r) {
         var c = REGION_COORDS[r];
         var cnt = groups[r].length;
@@ -1434,19 +1559,6 @@ window.__yeottoImgErr = function(img) {
       bodyHtml = '<div class="korea-map-wrap">' + mapSvg + '</div><div class="map-pills">' + pillsHtml + '</div>';
     }
 
-    var regionItems = (groups[selectedMapRegion] || []).slice().sort(function (a, b) {
-      return totalVisits(b) - totalVisits(a);
-    });
-
-    var subAreas = [];
-    regionItems.forEach(function (it) {
-      var a = (it.area || '').trim();
-      if (a && subAreas.indexOf(a) === -1) subAreas.push(a);
-    });
-    var showSub = subAreas.length > 1;
-    if (!showSub) selectedMapSubArea = 'all';
-    if (showSub && selectedMapSubArea !== 'all' && subAreas.indexOf(selectedMapSubArea) === -1) selectedMapSubArea = 'all';
-
     var subHtml = '';
     if (showSub) {
       subHtml = '<div class="map-subpills">' +
@@ -1465,15 +1577,14 @@ window.__yeottoImgErr = function(img) {
     var headingLabel = (selectedMapSubArea !== 'all' ? selectedMapRegion + ' · ' + selectedMapSubArea : selectedMapRegion) + ' 음식점';
 
     sa.innerHTML =
-      '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 지역별 보기' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
+      '<div class="map-head"><h3>' + (activeMapMode === 'overseas' ? '해외 나라별 지도' : '국내 분포 지도') + '</h3>' + mapToggleHtml + '</div>' +
       bodyHtml +
       subHtml +
-      buildLocalMapCard(selectedMapRegion, selectedMapSubArea, shownItems) +
       '<div class="map-list-head"><span>' + escHtml(headingLabel) + '</span><span style="color:#D95D39">' + shownItems.length + '곳</span></div>' +
       '<div class="map-list"></div>';
 
     var listEl = sa.querySelector('.map-list');
-    shownItems.forEach(function (item, idx) {
+    shownItems.forEach(function (item) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'map-shop';
@@ -1482,7 +1593,6 @@ window.__yeottoImgErr = function(img) {
         : '<div class="map-shop-thumb" style="display:flex;align-items:center;justify-content:center;font-size:17px">🍽</div>';
       var bCls = item.verdict === 'mid' ? ' mid' : (item.verdict === 'pass' ? ' pass' : '');
       btn.innerHTML =
-        '<span class="map-shop-num' + bCls + '">' + (idx + 1) + '</span>' +
         thumb +
         '<div class="map-shop-body">' +
           '<div class="map-shop-name">' + escHtml(item.name) + '</div>' +
@@ -1509,7 +1619,7 @@ window.__yeottoImgErr = function(img) {
       });
     });
 
-    sa.querySelectorAll('.map-pin, .map-pill, .country-card').forEach(function (el) {
+    sa.querySelectorAll('.map-pin[data-region], .map-pill, .country-card').forEach(function (el) {
       el.addEventListener('click', function () { selectRegion(el.dataset.region); });
       if (el.classList.contains('map-pin')) {
         el.addEventListener('keydown', function (e) {
@@ -1518,14 +1628,15 @@ window.__yeottoImgErr = function(img) {
       }
     });
 
-    sa.querySelectorAll('.local-pin').forEach(function (el) {
-      function openLocalPin() {
-        var idx = parseInt(el.dataset.idx, 10);
-        if (shownItems[idx]) openDetail(shownItems[idx]);
+    sa.querySelectorAll('.map-pin[data-city]').forEach(function (el) {
+      function toggleCity() {
+        var c = el.dataset.city;
+        selectedMapSubArea = (selectedMapSubArea === c) ? 'all' : c;
+        renderAreaMap(allInScope, fullAll);
       }
-      el.addEventListener('click', openLocalPin);
+      el.addEventListener('click', toggleCity);
       el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLocalPin(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCity(); }
       });
     });
 
@@ -2151,7 +2262,7 @@ window.__yeottoImgErr = function(img) {
   document.getElementById('showSeedsBtn').addEventListener('click', function () {
     localStorage.removeItem('y3i:hideSeeds');
     localStorage.removeItem('y3i:delSeeds');
-    showToast('전국구 15곳 다시 불러왔어요');
+    showToast('예시 20곳 다시 불러왔어요');
     render();
   });
   document.querySelectorAll('.tab').forEach(function (t) {
