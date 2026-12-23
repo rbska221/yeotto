@@ -974,6 +974,33 @@
   input, textarea, select {
     font-size: 16px !important;
   }
+
+  /* ---------- home verdict filter ---------- */
+  .verdict-filter {
+    display: flex;
+    gap: 6px;
+    padding: 10px 18px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .verdict-filter::-webkit-scrollbar { display: none; }
+  .vf-pill {
+    flex: none;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: #5C6675;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .vf-pill.active-all { background: #1F2A39; border-color: #1F2A39; color: #FFF9F0; }
+  .vf-pill.active-good { background: #D95D39; border-color: #D95D39; color: #FFFFFF; }
+  .vf-pill.active-mid { background: #C98A14; border-color: #C98A14; color: #FFFFFF; }
+  .vf-pill.active-pass { background: #64748B; border-color: #64748B; color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -1005,6 +1032,12 @@
       <nav class="chips" id="boardTabs" aria-label="보드 선택"></nav>
     </header>
 
+    <div class="verdict-filter" id="verdictFilter" role="group" aria-label="평점 필터">
+      <button type="button" class="vf-pill active-all" data-verdict="all">전체</button>
+      <button type="button" class="vf-pill" data-verdict="good">또감</button>
+      <button type="button" class="vf-pill" data-verdict="mid">보통</button>
+      <button type="button" class="vf-pill" data-verdict="pass">패스</button>
+    </div>
     <main class="street" id="placeList"></main>
   </section>
 
@@ -1200,6 +1233,7 @@ window.__yeottoImgErr = function(img) {
   var VLABEL = { good: '또감', mid: '보통', pass: '패스' };
   var boardFilter = sessionStorage.getItem('y3i_board') || 'all';
   var areaFilter = sessionStorage.getItem('y3i_area') || 'all';
+  var verdictFilter = sessionStorage.getItem('y3i_verdict') || 'all';
   var currentDetailId = null;
   var draftVerdict = 'good';
   var draftPhoto = '';
@@ -1872,6 +1906,7 @@ window.__yeottoImgErr = function(img) {
     var filtered = all.filter(function (it) {
       if (boardFilter !== 'all' && it.group !== boardFilter) return false;
       if (areaFilter !== 'all' && it.area !== areaFilter) return false;
+      if (verdictFilter !== 'all' && it.verdict !== verdictFilter) return false;
       return true;
     });
 
@@ -1908,6 +1943,10 @@ window.__yeottoImgErr = function(img) {
       });
     }
 
+    document.querySelectorAll('#verdictFilter .vf-pill').forEach(function (btn) {
+      var v = btn.dataset.verdict;
+      btn.className = 'vf-pill' + (verdictFilter === v ? ' active-' + v : '');
+    });
     renderBoardsPanel(boards, all);
     renderStatsDashboard(all, boards, areas);
     if (typeof updateBackupStatus === "function") updateBackupStatus();
@@ -2202,6 +2241,14 @@ window.__yeottoImgErr = function(img) {
       }
     };
     reader.readAsText(file, 'utf-8');
+  });
+
+  document.querySelectorAll('#verdictFilter .vf-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      verdictFilter = btn.dataset.verdict;
+      sessionStorage.setItem('y3i_verdict', verdictFilter);
+      render();
+    });
   });
 
   render();
