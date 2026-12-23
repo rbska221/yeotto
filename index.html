@@ -1093,6 +1093,78 @@
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
+
+  /* ---------- home verdict mini-dashboard ---------- */
+  .verdict-filter {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px 18px 6px;
+    overflow: visible;
+  }
+  .vf-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+    height: auto;
+    min-height: 58px;
+    padding: 9px 10px 8px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    text-align: left;
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .vf-pill:active { transform: scale(.98); }
+  .vf-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .vf-lbl { font-size: 11.5px; font-weight: 800; color: #5C6675; }
+  .vf-cnt { font-size: 17px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; color: var(--ink); }
+  .vf-bar {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: #EFECE6;
+    overflow: hidden;
+  }
+  .vf-bar > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #1F2A39;
+    transition: width .22s ease;
+  }
+  .vf-pill.t-good .vf-bar > i { background: #D95D39; }
+  .vf-pill.t-mid .vf-bar > i { background: #C98A14; }
+  .vf-pill.t-pass .vf-bar > i { background: #8E99A8; }
+  .vf-pill.active-all { background: #1F2A39; border-color: #1F2A39; color: #FFF9F0; }
+  .vf-pill.active-good { background: #D95D39; border-color: #D95D39; color: #FFFFFF; }
+  .vf-pill.active-mid { background: #C98A14; border-color: #C98A14; color: #FFFFFF; }
+  .vf-pill.active-pass { background: #64748B; border-color: #64748B; color: #FFFFFF; }
+  .vf-pill.active-all .vf-lbl,
+  .vf-pill.active-good .vf-lbl,
+  .vf-pill.active-mid .vf-lbl,
+  .vf-pill.active-pass .vf-lbl { color: rgba(255,255,255,.85); }
+  .vf-pill.active-all .vf-cnt,
+  .vf-pill.active-good .vf-cnt,
+  .vf-pill.active-mid .vf-cnt,
+  .vf-pill.active-pass .vf-cnt { color: #FFFFFF; }
+  .vf-pill.active-all .vf-bar,
+  .vf-pill.active-good .vf-bar,
+  .vf-pill.active-mid .vf-bar,
+  .vf-pill.active-pass .vf-bar { background: rgba(255,255,255,.26); }
+  .vf-pill.active-all .vf-bar > i,
+  .vf-pill.active-good .vf-bar > i,
+  .vf-pill.active-mid .vf-bar > i,
+  .vf-pill.active-pass .vf-bar > i { background: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -2101,10 +2173,31 @@ window.__yeottoImgErr = function(img) {
       });
     }
 
-    document.querySelectorAll('#verdictFilter .vf-pill').forEach(function (btn) {
-      var v = btn.dataset.verdict;
-      btn.className = 'vf-pill' + (verdictFilter === v ? ' active-' + v : '');
-    });
+    (function syncVerdictDash() {
+      var scopeItems = all.filter(function (it) {
+        if (boardFilter !== 'all' && it.group !== boardFilter) return false;
+        if (areaFilter !== 'all' && it.area !== areaFilter) return false;
+        return true;
+      });
+      var tot = scopeItems.length;
+      var counts = {
+        all: tot,
+        good: scopeItems.filter(function (i) { return i.verdict === 'good'; }).length,
+        mid: scopeItems.filter(function (i) { return i.verdict === 'mid'; }).length,
+        pass: scopeItems.filter(function (i) { return i.verdict === 'pass'; }).length
+      };
+      var labels = { all: '전체', good: '또간집', mid: '보통', pass: '패스' };
+      document.querySelectorAll('#verdictFilter .vf-pill').forEach(function (btn) {
+        var v = btn.dataset.verdict;
+        var c = counts[v] || 0;
+        var pct = tot ? (v === 'all' ? 100 : Math.round((c / tot) * 100)) : 0;
+        btn.className = 'vf-pill t-' + v + (verdictFilter === v ? ' active-' + v : '');
+        btn.innerHTML =
+          '<span class="vf-top"><span class="vf-lbl">' + labels[v] + '</span></span>' +
+          '<span class="vf-cnt">' + c + '</span>' +
+          '<span class="vf-bar"><i style="width:' + pct + '%"></i></span>';
+      });
+    })();
     renderBoardsPanel(boards, all);
     renderStatsDashboard(all, boards, areas);
     if (typeof updateBackupStatus === "function") updateBackupStatus();
